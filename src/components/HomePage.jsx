@@ -31,6 +31,7 @@ export default function HomePage({ t, otherHref }) {
               <p className="eyebrow"><span className="pulse" aria-hidden="true" />{hero.eyebrow}</p>
               <Title as="h1" id="hero-title" lines={hero.title} className="hero-title" />
               <p className="lede">{hero.lede}</p>
+              <p className="hero-wa">{hero.wa}</p>
               <ul className="pillars">
                 {hero.pillars.map((p) => <li key={p}>{p}</li>)}
               </ul>

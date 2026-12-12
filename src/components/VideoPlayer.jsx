@@ -98,14 +98,15 @@ export default function VideoPlayer({ slug, caseId, title, duration, labels, bad
             <source media="(max-width: 767px)" srcSet={media.posterVertical} />
             <img className="vp-poster" src={media.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
           </picture>
-          <div className="vp-shade" aria-hidden="true" />
-          <div className="vp-info">
-            <ul className="vp-badges" aria-hidden="true">{badges.map((b) => <li key={b}>{b}</li>)}</ul>
-          </div>
           <button type="button" className="vp-play" onClick={start}>
-            <span className="vp-disc">{ended ? <RotateCcw size={24} aria-hidden="true" /> : <Play size={26} fill="currentColor" aria-hidden="true" />}</span>
-            <span className="vp-play-label">{ended ? labels.replay : `${labels.play} · ${duration}`}</span>
-            <span className="sr-only">{title}</span>
+            <span className="vp-cta">
+              <span className="vp-disc">{ended ? <RotateCcw size={24} aria-hidden="true" /> : <Play size={26} fill="currentColor" aria-hidden="true" />}</span>
+              <span className="vp-cta-text">
+                <b>{title}</b>
+                <small>{ended ? labels.replay : `${labels.play} · ${duration}`}</small>
+              </span>
+              <ul className="vp-badges" aria-hidden="true">{badges.map((b) => <li key={b}>{b}</li>)}</ul>
+            </span>
           </button>
         </>
       ) : (
