@@ -1,7 +1,8 @@
 // Genera docs/media-manifest.json a partir de los archivos publicados en public/media.
 import { statSync, writeFileSync } from 'node:fs';
 
-const SRC = 'E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales';
+const SRC = 'E:/YUPPI-demos-comerciales/entregables-landing-v2.1'; // copias comerciales corregidas (v2.1)
+const ORIGINALS = 'E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales'; // originales, intactos
 const cases = [
   ['principal', '01-demo-principal', 'YUPI en un minuto', 'Portada / demostración principal', 62.43, 'Venta dictada, fiado, corrección de cantidad, nota de voz de mercadería, cifra del día y pedido de un comprador'],
   ['ventas', '02-ventas', 'Ventas sin llenar formularios', 'Ventas', 64.27, 'Venta al contado, mixta, corrección, pago por QR pendiente y stock insuficiente'],
@@ -18,9 +19,9 @@ const items = cases.map(([id, slug, title, section, duration, content]) => ({
   source: {
     horizontal: `${SRC}/${slug}.mp4`,
     vertical: `${SRC}/${slug}_vertical.mp4`,
-    webmNotUsed: [`${SRC}/${slug}.webm`, `${SRC}/${slug}_vertical.webm`],
+    originals: [`${ORIGINALS}/${slug}.mp4`, `${ORIGINALS}/${slug}_vertical.mp4`],
     thumbnail: `${SRC}/${slug}.jpg`,
-    originalFormat: 'MP4 H.264 + AAC, 1920x1080 (horizontal) y 1080x1920 (vertical); también WebM',
+    originalFormat: 'MP4 H.264 + AAC, 1920x1080 (horizontal) y 1080x1920 (vertical); recompuestos con la marca YUPI y sin pie técnico (v2.1)',
     originalBytes: { horizontal: size(`${SRC}/${slug}.mp4`), vertical: size(`${SRC}/${slug}_vertical.mp4`) },
   },
   published: {
@@ -32,8 +33,8 @@ const items = cases.map(([id, slug, title, section, duration, content]) => ({
   audio: 'Sí (AAC). Notas de voz SINTÉTICAS, no voces humanas.',
   subtitles: 'No hay archivo de subtítulos. Los rótulos están integrados en la imagen del video.',
   nature: 'Grabación real de pantalla de un entorno de pruebas: IA real, chat de WhatsApp SIMULADO (no es Meta ni YCloud), datos ficticios. Se recortaron esperas muertas entre turnos; ninguna respuesta se generó ni se editó.',
-  sensitiveData: 'Ninguno detectado: clientes, productos y teléfonos (+591 700 0000X) son ficticios. El pie de cada video muestra el SHA del candidato interno y el número de migraciones.',
-  commercialFitness: 'Apto con reservas: ver docs/media-manifest.md (títulos incrustados dicen «YUPPI»; pie técnico interno).',
+  sensitiveData: 'Ninguno detectado: clientes, productos y teléfonos (+591 700 0000X) son ficticios. En la v2.1 se retiró el pie técnico (SHA del candidato y migraciones).',
+  commercialFitness: 'Apto para la landing en revisión (v2.1): marca YUPI corregida y pie técnico retirado. Pendiente la autorización de publicación.',
 }));
 writeFileSync('docs/media-manifest.json', JSON.stringify({ generatedFor: 'feat/commercial-landing-redesign', sourceDirectory: SRC, items }, null, 2) + '\n');
 console.log(items.reduce((n, i) => n + i.published.horizontal.bytes + i.published.vertical.bytes, 0), 'bytes de video publicados');

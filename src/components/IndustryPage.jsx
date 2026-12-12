@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Check, Info } from 'lucide-react';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
-import InlinePlayer from './InlinePlayer';
+import VideoPlayer from './VideoPlayer';
 import Enhancements from './Enhancements';
 import Title from './Title';
 import Phone, { Window } from './Phone';
@@ -31,7 +31,7 @@ export default function IndustryPage({ data }) {
             </div>
             <div className="sub-art">
               {isConsole
-                ? <Window name={data.image} alt={data.imageAlt} title={t.consola.windowTitle} className="win-lg" priority />
+                ? <Window name={data.image} alt={data.imageAlt} title={t.hero.stageConsole} className="win-lg" priority />
                 : <Phone name={data.image} alt={data.imageAlt} className="phone-lg" priority />}
             </div>
           </div>
@@ -66,8 +66,8 @@ export default function IndustryPage({ data }) {
               </ul>
             </div>
             <div>
-              <InlinePlayer slug={c.slug} caseId={c.id} title={t.demo.items[c.id][0]} playLabel={t.demo.play} />
-              <p className="demo-notice">{t.demo.notice}</p>
+              <VideoPlayer slug={c.slug} caseId={c.id} title={t.demo.items[c.id][0]} duration={c.duration} labels={t.demo.player} badges={t.demo.badges} location="industry" />
+              <div className="demo-notice"><p><Info size={16} aria-hidden="true" />{t.demo.notice}</p></div>
             </div>
           </div>
         </section>

@@ -1,30 +1,22 @@
 import { Window } from './Phone';
+import HeroFlow from './HeroFlow';
 import StageEffects from './StageEffects';
 
 /**
- * Composición en capas del hero: capturas reales de la grabación con perspectiva.
- * Se renderiza en el servidor; el paralaje de scroll es CSS y la inclinación con el puntero
- * (Motion) se carga bajo demanda solo en escritorio.
+ * Composición en capas del hero: la consola real (captura de la grabación) al fondo y, al frente,
+ * una escena ilustrativa animada con nota de voz, confirmación, venta registrada e inventario actualizado.
+ * Se renderiza en el servidor; la inclinación con el puntero (Motion) se carga bajo demanda solo en escritorio.
  */
-export default function HeroStage({ t }) {
+export default function HeroStage({ t, flow }) {
   return (
     <div className="stage" data-stage>
       <div className="stage-ring" aria-hidden="true" />
       <div className="stage-3d">
-        <div className="layer layer-console">
-          <Window name="consola" alt={t.stageAlt.console} title={t.stageConsole} priority />
+        <div className="layer layer-console" aria-hidden="true">
+          <Window name="consola" alt="" title={t.stageConsole} priority />
         </div>
-        <div className="layer layer-owner">
-          <figure className="phone">
-            <img src="/media/ui/chat-dueno.webp" alt={t.stageAlt.owner} width="586" height="988" fetchPriority="high" decoding="async" />
-            <figcaption className="tag">{t.stageOwner}</figcaption>
-          </figure>
-        </div>
-        <div className="layer layer-buyer">
-          <figure className="phone">
-            <img src="/media/ui/chat-comprador.webp" alt={t.stageAlt.buyer} width="586" height="988" loading="lazy" decoding="async" />
-            <figcaption className="tag">{t.stageBuyer}</figcaption>
-          </figure>
+        <div className="layer layer-flow">
+          <HeroFlow t={flow} />
         </div>
       </div>
       <p className="stage-badge"><span className="rec" aria-hidden="true" />{t.stageBadge}</p>

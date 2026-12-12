@@ -10,13 +10,14 @@ function escapeHtml(value) {
 
 // Filas del correo según el formato recibido (piloto nuevo o formulario anterior).
 function rowsFor(values) {
-  const rows = [['Nombre', values.name], ['Negocio', values.business]];
+  const rows = [['Nombre', values.name]];
+  if (values.business) rows.push(['Negocio', values.business]);
   if (values.mode === 'pilot') {
     rows.push(['WhatsApp', values.whatsapp, `https://wa.me/${values.whatsappDigits}`]);
-    rows.push(['Ciudad', values.city]);
+    if (values.city) rows.push(['Ciudad', values.city]);
     rows.push(['Rubro', values.industry]);
-    rows.push(['Correo', values.email || '— (no indicó)']);
-    rows.push(['¿Qué le gustaría mejorar?', values.message || '— (no indicó)']);
+    if (values.email) rows.push(['Correo', values.email]);
+    if (values.message) rows.push(['¿Qué le gustaría mejorar?', values.message]);
     rows.push(['Consentimiento', 'Aceptó el uso de sus datos para contactarle sobre el piloto']);
     rows.push(['Idioma de la página', values.locale === 'en' ? 'Inglés' : 'Español']);
   } else {
@@ -32,7 +33,7 @@ const label = 'margin:0 0 5px;font-size:10px;line-height:14px;font-weight:700;le
 export function buildDemoRequestEmail(values) {
   const rows = rowsFor(values);
   const name = escapeHtml(values.name);
-  const business = escapeHtml(values.business);
+  const business = escapeHtml(values.business || '');
   const title = values.mode === 'pilot' ? 'Nueva solicitud del programa piloto' : 'Nueva solicitud de demostración';
 
   const rowHtml = rows.map(([key, value, href], index) => {
@@ -54,7 +55,7 @@ export function buildDemoRequestEmail(values) {
   </head>
   <body style="margin:0;padding:0;background-color:#f1faf4;font-family:Arial,Helvetica,sans-serif;color:#172033;">
     <div style="display:none;font-size:1px;line-height:1px;color:#f1faf4;max-height:0;max-width:0;opacity:0;overflow:hidden;">
-      ${title}: ${name} · ${business}.
+      ${title}: ${name}${business ? ` · ${business}` : ""}.
     </div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#f1faf4;">
       <tr>

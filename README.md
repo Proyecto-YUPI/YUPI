@@ -13,13 +13,14 @@ Landing bilingüe (español por defecto, inglés secundario) para captar comerci
 src/
   app/(es)/…            páginas en español: /, /privacidad, /ferreterias, /tiendas, /distribuidores, /farmacias
   app/(en)/en/…         inglés: /en, /en/privacy
-  app/globals.css       sistema visual (tokens de marca, secciones, 3D, responsive)
-  components/           HomePage, HeroStage, DemoShowcase (cliente), PilotForm (cliente), IndustryPage, …
+  app/globals.css       sistema visual (tokens de marca, 3D, escena del hero, reproductor, responsive)
+  components/           HomePage (6 bloques), HeroStage + HeroFlow (escena animada), DemoShowcase y VideoPlayer
+                        (reproductor propio), PilotForm, MobileCta, IndustryPage, …
   content/              es.js, en.js, industries.js, privacy.js (todo el texto)
-  lib/                  site.js (URL y WhatsApp), seo.js, analytics.js, media.js, fonts.js
+  lib/                  site.js, seo.js, analytics.js, media.js (casos y subtítulos), fonts.js
   demo.js, demo.test.js lógica y pruebas del simulador anterior (fuera de la experiencia principal)
 server/                 producción: estáticos, Range, Resend, pruebas
-public/media/           video (MP4), miniaturas y recortes de interfaz WebP · public/og/ imagen social
+public/media/           video (MP4), miniaturas y recortes WebP · public/og/ imagen social
 scripts/                prepare-media.sh, build-media-manifest.mjs
 docs/                   media-manifest.md / .json
 ```
@@ -53,7 +54,7 @@ Variables del servidor: `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `YUPPI_DEMO_RECIP
 
 `POST /api/send-demo-request` acepta dos formatos:
 
-- **Piloto (nuevo):** `name`, `business`, `whatsapp`, `city`, `industry`, `consent: true`; `email` y `message` opcionales; `locale` opcional. No exige NIT.
+- **Piloto (nuevo, formulario simplificado):** `name`, `whatsapp`, `industry`, `consent: true`; `business`, `city`, `email`, `message` y `locale` opcionales (se completan en el onboarding). No exige NIT.
 - **Anterior (retrocompatible):** `name`, `business`, `email`, `industry`, `message`, todos obligatorios.
 
 Se conservan honeypot (`website`), límite de 3 solicitudes por IP cada 10 min, tope de 8 KB y respuestas 400/405/413/415/429/502/503. El formulario solo muestra éxito si el servidor respondió 200.
@@ -79,7 +80,7 @@ Ver [`docs/media-manifest.md`](docs/media-manifest.md). Las demostraciones son g
 
 1. **Sin persistencia de leads:** cada solicitud llega solo por correo. Si Resend falla o el buzón se pierde, la solicitud se pierde; el formulario lo informa como error. Pendiente decidir una base de datos o un servicio (requiere aprobación).
 2. **Dominio y WhatsApp sin definir:** hasta fijar `NEXT_PUBLIC_SITE_URL` no hay canonical, hreflang, Open Graph absoluto ni sitemap; hasta fijar `NEXT_PUBLIC_WHATSAPP_NUMBER` no hay enlaces a WhatsApp.
-3. **Videos con «YUPPI» incrustado** y pie técnico interno (SHA del candidato). Corregirlo requiere renderizar de nuevo las grabaciones.
+3. **Videos:** la v2.1 usa copias corregidas (marca YUPI, sin pie técnico) generadas con el compositor local; siguen sin archivo de subtítulos y falta la autorización de publicación.
 4. **Aviso de privacidad** redactado sin revisión legal ni correo de contacto oficial.
 5. **Integración real de WhatsApp pendiente:** la página no afirma disponibilidad general ni certificaciones.
 6. **Páginas por rubro solo en español;** el inglés enlaza únicamente la portada y la privacidad.

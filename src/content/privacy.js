@@ -8,7 +8,7 @@ export const privacy = {
     updated: 'Última actualización: 11 de diciembre de 2026',
     back: 'Volver al inicio',
     sections: [
-      ['Qué datos pedimos', 'En el formulario del programa piloto pedimos tu nombre, el nombre de tu negocio, tu WhatsApp, tu ciudad y tu rubro. El correo y el mensaje son opcionales. No pedimos NIT ni documentos de identidad.'],
+      ['Qué datos pedimos', 'En el formulario del programa piloto pedimos solo tu nombre, tu WhatsApp y tu rubro. Datos adicionales, como el nombre de tu negocio o tu ciudad, los conversamos contigo al empezar. No pedimos NIT ni documentos de identidad.'],
       ['Para qué los usamos', 'Solo para contactarte sobre el programa piloto de YUPI: escribirte por WhatsApp o correo, conocer tu negocio y explicarte las condiciones. No vendemos ni cedemos tus datos para publicidad de terceros.'],
       ['Cómo se envían', 'Al enviar el formulario, tus datos se envían por correo electrónico al equipo de YUPI mediante un proveedor de envío de correo (Resend). Esta página no guarda una base de datos propia de solicitudes.'],
       ['Cuánto tiempo se conservan', 'Los datos permanecen en el buzón del equipo mientras dure la conversación comercial. Si no hay interés de ambas partes, los eliminamos cuando lo pidas.'],
@@ -26,7 +26,7 @@ export const privacy = {
     updated: 'Last updated: December 11, 2026',
     back: 'Back to home',
     sections: [
-      ['What data we ask for', 'In the pilot program form we ask for your name, your business name, your WhatsApp, your city and your type of business. Email and message are optional. We do not ask for tax IDs or identity documents.'],
+      ['What data we ask for', 'In the pilot program form we only ask for your name, your WhatsApp and your type of business. Additional details, such as your business name or city, we discuss with you when we start. We do not ask for tax IDs or identity documents.'],
       ['What we use it for', 'Only to contact you about the YUPI pilot program: writing to you on WhatsApp or by email, learning about your business and explaining the conditions. We do not sell or share your data for third-party advertising.'],
       ['How it is sent', 'When you submit the form, your data is sent by email to the YUPI team through an email delivery provider (Resend). This site does not keep its own database of requests.'],
       ['How long we keep it', 'Data stays in the team’s mailbox for as long as the commercial conversation lasts. If there is no mutual interest, we delete it whenever you ask.'],

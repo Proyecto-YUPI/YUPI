@@ -5,7 +5,7 @@
 #   FF : ruta de ffmpeg
 # Uso: SRC=/e/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales bash scripts/prepare-media.sh
 set -euo pipefail
-SRC="${SRC:-/e/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales}"
+SRC="${SRC:-/e/YUPPI-demos-comerciales/entregables-landing-v2.1}"
 FF="${FF:-/e/YUPPI-demos-comerciales/_herramientas/ffmpeg.exe}"
 OUT="public/media"
 slugs=(01-demo-principal 02-ventas 03-inventario-por-voz 04-comprador 05-farmacia 06-cuentas-por-cobrar 07-atencion-humana 08-consola)
@@ -33,3 +33,6 @@ crop 06-cuentas-por-cobrar.jpg 342 62 586 988 586 chat-fiados
 crop 05-farmacia.jpg 342 62 586 988 586 chat-farmacia
 # El póster del comprador está atenuado: se usa un fotograma real de la grabación (24 s).
 "$FF" -v error -y -ss 24 -i "$OUT/video/04-comprador.mp4" -frames:v 1 -vf "crop=586:988:342:62" -c:v libwebp -quality 82 "$OUT/ui/chat-comprador.webp"
+# El fotograma de miniatura del comprador queda atenuado en la grabación original: se usa uno posterior.
+"$FF" -v error -y -ss 15 -i "$OUT/video/04-comprador.mp4" -frames:v 1 -vf scale=1280:-2 -c:v libwebp -quality 78 "$OUT/posters/04-comprador.webp"
+"$FF" -v error -y -ss 15 -i "$OUT/video/04-comprador-vertical.mp4" -frames:v 1 -vf scale=540:-2 -c:v libwebp -quality 78 "$OUT/posters/04-comprador-vertical.webp"

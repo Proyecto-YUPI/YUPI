@@ -53,8 +53,8 @@ function text(payload, key, limit, { required = true } = {}) {
 
 /**
  * Dos formatos:
- *  - Piloto (nuevo): name, business, whatsapp, city, industry + consent === true;
- *    email y message son opcionales.
+ *  - Piloto (nuevo): name, whatsapp, industry + consent === true;
+ *    business, city, email y message son opcionales (se completan en el onboarding).
  *  - Anterior: name, business, email, industry y message (sin whatsapp), todos obligatorios.
  * Devuelve los valores normalizados o null.
  */
@@ -63,9 +63,9 @@ export function validate(payload) {
 
   if (typeof payload.whatsapp === 'string' && payload.whatsapp.trim()) {
     const name = text(payload, 'name', 100);
-    const business = text(payload, 'business', 150);
+    const business = text(payload, 'business', 150, { required: false });
     const industry = text(payload, 'industry', 100);
-    const city = text(payload, 'city', 80);
+    const city = text(payload, 'city', 80, { required: false });
     const whatsapp = text(payload, 'whatsapp', 20);
     const email = text(payload, 'email', 254, { required: false });
     const message = text(payload, 'message', 2000, { required: false });

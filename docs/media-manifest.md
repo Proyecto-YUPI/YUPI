@@ -35,10 +35,18 @@ Las miniaturas pasaron a WebP (1280×720 y 540×960). Los recortes de interfaz d
 - **Datos:** clientes, negocios, productos y teléfonos ficticios. No se detectaron datos personales reales.
 - **Audio:** sí (AAC, voz sintética). **Subtítulos:** no existen como archivo; los rótulos están grabados en la imagen. No se inventaron subtítulos.
 
-## Reservas para publicación comercial
+## Copias comerciales corregidas (v2.1)
 
-1. **Marca incrustada:** los títulos de los videos dicen «YUPPI» (texto dentro de la imagen). La landing usa «YUPI». No se puede corregir sin volver a renderizar las grabaciones.
-2. **Pie técnico interno:** cada video muestra «candidato 6057fc5 · código c4a31dc · 221 migraciones». No es sensible, pero es información interna.
-3. **Farmacia:** el video menciona lotes con vencimiento y un límite clínico. La landing solo comunica catálogo, precios, existencias y atención comercial y aclara que YUPI no da consejos médicos.
-4. **Conversaciones no aceptadas** (COM-CMP01, BUY-HUM01) están únicamente en las versiones de validación, que no se publican.
-5. **Autorización:** confirmar con el equipo que estas grabaciones pueden publicarse antes del despliegue.
+Los originales de `02-comerciales/` traían el título «YUPPI» incrustado y un pie técnico (SHA del candidato, migraciones). En la v2.1 se prepararon **copias corregidas** con el mismo compositor local que generó las originales (`E:\YUPPI-demos-comerciales\_trabajo\v2\build-commercial.mjs` y `build-console.mjs`), sin ejecutar el MVP ni regenerar campañas:
+
+- Copia de los scripts en `_trabajo\v2.1\` con YUPPI→YUPI en los rótulos y sin el pie técnico. El aviso «WhatsApp SIMULADO · voz sintética · datos ficticios» se conserva.
+- Se parte de las mismas tomas originales (`_trabajo\v2\raw`, solo lectura) y de las mismas notas de voz. No se altera ninguna operación mostrada y las duraciones son idénticas.
+- Salida separada: `E:\YUPPI-demos-comerciales\entregables-landing-v2.1\` (solo MP4 y miniaturas). Los originales y las grabaciones de validación no se tocaron.
+- Los videos de `public/media/video` salen de esa carpeta (`scripts/prepare-media.sh`).
+
+## Reservas pendientes
+
+1. **Subtítulos:** no hay archivo; los rótulos van en la imagen. El reproductor ya admite pistas WebVTT (ver `src/lib/media.js`: basta añadir `public/media/subs/<caso>.es.vtt` y declararlo).
+2. **Farmacia:** el video muestra lotes con vencimiento y un límite clínico. La landing solo comunica catálogo, precios, existencias y atención comercial y aclara que YUPI no da consejos médicos.
+3. **Conversaciones no aceptadas** (COM-CMP01, BUY-HUM01) solo están en las versiones de validación, que no se publican.
+4. **Autorización:** confirmar con el equipo que estas grabaciones pueden publicarse antes del despliegue.
