@@ -1,0 +1,422 @@
+{
+  "generatedFor": "feat/commercial-landing-redesign",
+  "sourceDirectory": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales",
+  "items": [
+    {
+      "id": "principal",
+      "title": "YUPI en un minuto",
+      "section": "Portada / demostración principal",
+      "content": "Venta dictada, fiado, corrección de cantidad, nota de voz de mercadería, cifra del día y pedido de un comprador",
+      "durationSeconds": 62.43,
+      "source": {
+        "horizontal": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/01-demo-principal.mp4",
+        "vertical": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/01-demo-principal_vertical.mp4",
+        "webmNotUsed": [
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/01-demo-principal.webm",
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/01-demo-principal_vertical.webm"
+        ],
+        "thumbnail": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/01-demo-principal.jpg",
+        "originalFormat": "MP4 H.264 + AAC, 1920x1080 (horizontal) y 1080x1920 (vertical); también WebM",
+        "originalBytes": {
+          "horizontal": 2823524,
+          "vertical": 3605532
+        }
+      },
+      "published": {
+        "horizontal": {
+          "path": "public/media/video/01-demo-principal.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "1920x1080",
+          "bytes": 2823524,
+          "note": "Sin recodificar; solo se movió el índice al inicio (faststart)"
+        },
+        "vertical": {
+          "path": "public/media/video/01-demo-principal-vertical.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "720x1280",
+          "bytes": 1447768,
+          "note": "Reducido desde 1080x1920 (CRF 27)"
+        },
+        "poster": {
+          "path": "public/media/posters/01-demo-principal.webp",
+          "resolution": "1280x720",
+          "bytes": 45052
+        },
+        "posterVertical": {
+          "path": "public/media/posters/01-demo-principal-vertical.webp",
+          "resolution": "540x960",
+          "bytes": 37086
+        }
+      },
+      "audio": "Sí (AAC). Notas de voz SINTÉTICAS, no voces humanas.",
+      "subtitles": "No hay archivo de subtítulos. Los rótulos están integrados en la imagen del video.",
+      "nature": "Grabación real de pantalla de un entorno de pruebas: IA real, chat de WhatsApp SIMULADO (no es Meta ni YCloud), datos ficticios. Se recortaron esperas muertas entre turnos; ninguna respuesta se generó ni se editó.",
+      "sensitiveData": "Ninguno detectado: clientes, productos y teléfonos (+591 700 0000X) son ficticios. El pie de cada video muestra el SHA del candidato interno y el número de migraciones.",
+      "commercialFitness": "Apto con reservas: ver docs/media-manifest.md (títulos incrustados dicen «YUPPI»; pie técnico interno)."
+    },
+    {
+      "id": "ventas",
+      "title": "Ventas sin llenar formularios",
+      "section": "Ventas",
+      "content": "Venta al contado, mixta, corrección, pago por QR pendiente y stock insuficiente",
+      "durationSeconds": 64.27,
+      "source": {
+        "horizontal": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/02-ventas.mp4",
+        "vertical": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/02-ventas_vertical.mp4",
+        "webmNotUsed": [
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/02-ventas.webm",
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/02-ventas_vertical.webm"
+        ],
+        "thumbnail": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/02-ventas.jpg",
+        "originalFormat": "MP4 H.264 + AAC, 1920x1080 (horizontal) y 1080x1920 (vertical); también WebM",
+        "originalBytes": {
+          "horizontal": 2876213,
+          "vertical": 3884646
+        }
+      },
+      "published": {
+        "horizontal": {
+          "path": "public/media/video/02-ventas.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "1920x1080",
+          "bytes": 2876213,
+          "note": "Sin recodificar; solo se movió el índice al inicio (faststart)"
+        },
+        "vertical": {
+          "path": "public/media/video/02-ventas-vertical.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "720x1280",
+          "bytes": 1531752,
+          "note": "Reducido desde 1080x1920 (CRF 27)"
+        },
+        "poster": {
+          "path": "public/media/posters/02-ventas.webp",
+          "resolution": "1280x720",
+          "bytes": 46288
+        },
+        "posterVertical": {
+          "path": "public/media/posters/02-ventas-vertical.webp",
+          "resolution": "540x960",
+          "bytes": 37626
+        }
+      },
+      "audio": "Sí (AAC). Notas de voz SINTÉTICAS, no voces humanas.",
+      "subtitles": "No hay archivo de subtítulos. Los rótulos están integrados en la imagen del video.",
+      "nature": "Grabación real de pantalla de un entorno de pruebas: IA real, chat de WhatsApp SIMULADO (no es Meta ni YCloud), datos ficticios. Se recortaron esperas muertas entre turnos; ninguna respuesta se generó ni se editó.",
+      "sensitiveData": "Ninguno detectado: clientes, productos y teléfonos (+591 700 0000X) son ficticios. El pie de cada video muestra el SHA del candidato interno y el número de migraciones.",
+      "commercialFitness": "Apto con reservas: ver docs/media-manifest.md (títulos incrustados dicen «YUPPI»; pie técnico interno)."
+    },
+    {
+      "id": "voz",
+      "title": "Inventario por voz",
+      "section": "Voz e inventario",
+      "content": "Consulta, llegada de mercadería y venta por nota de voz; carga de 20 productos con una confirmación",
+      "durationSeconds": 49.33,
+      "source": {
+        "horizontal": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/03-inventario-por-voz.mp4",
+        "vertical": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/03-inventario-por-voz_vertical.mp4",
+        "webmNotUsed": [
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/03-inventario-por-voz.webm",
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/03-inventario-por-voz_vertical.webm"
+        ],
+        "thumbnail": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/03-inventario-por-voz.jpg",
+        "originalFormat": "MP4 H.264 + AAC, 1920x1080 (horizontal) y 1080x1920 (vertical); también WebM",
+        "originalBytes": {
+          "horizontal": 2132634,
+          "vertical": 2615446
+        }
+      },
+      "published": {
+        "horizontal": {
+          "path": "public/media/video/03-inventario-por-voz.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "1920x1080",
+          "bytes": 2132634,
+          "note": "Sin recodificar; solo se movió el índice al inicio (faststart)"
+        },
+        "vertical": {
+          "path": "public/media/video/03-inventario-por-voz-vertical.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "720x1280",
+          "bytes": 1086623,
+          "note": "Reducido desde 1080x1920 (CRF 27)"
+        },
+        "poster": {
+          "path": "public/media/posters/03-inventario-por-voz.webp",
+          "resolution": "1280x720",
+          "bytes": 41938
+        },
+        "posterVertical": {
+          "path": "public/media/posters/03-inventario-por-voz-vertical.webp",
+          "resolution": "540x960",
+          "bytes": 32706
+        }
+      },
+      "audio": "Sí (AAC). Notas de voz SINTÉTICAS, no voces humanas.",
+      "subtitles": "No hay archivo de subtítulos. Los rótulos están integrados en la imagen del video.",
+      "nature": "Grabación real de pantalla de un entorno de pruebas: IA real, chat de WhatsApp SIMULADO (no es Meta ni YCloud), datos ficticios. Se recortaron esperas muertas entre turnos; ninguna respuesta se generó ni se editó.",
+      "sensitiveData": "Ninguno detectado: clientes, productos y teléfonos (+591 700 0000X) son ficticios. El pie de cada video muestra el SHA del candidato interno y el número de migraciones.",
+      "commercialFitness": "Apto con reservas: ver docs/media-manifest.md (títulos incrustados dicen «YUPPI»; pie técnico interno)."
+    },
+    {
+      "id": "comprador",
+      "title": "Atención al comprador",
+      "section": "Atención al comprador",
+      "content": "Precios, pedido, consulta coloquial, privacidad de costos y deudas, saludo",
+      "durationSeconds": 33.01,
+      "source": {
+        "horizontal": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/04-comprador.mp4",
+        "vertical": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/04-comprador_vertical.mp4",
+        "webmNotUsed": [
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/04-comprador.webm",
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/04-comprador_vertical.webm"
+        ],
+        "thumbnail": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/04-comprador.jpg",
+        "originalFormat": "MP4 H.264 + AAC, 1920x1080 (horizontal) y 1080x1920 (vertical); también WebM",
+        "originalBytes": {
+          "horizontal": 838296,
+          "vertical": 917950
+        }
+      },
+      "published": {
+        "horizontal": {
+          "path": "public/media/video/04-comprador.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "1920x1080",
+          "bytes": 838296,
+          "note": "Sin recodificar; solo se movió el índice al inicio (faststart)"
+        },
+        "vertical": {
+          "path": "public/media/video/04-comprador-vertical.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "720x1280",
+          "bytes": 402299,
+          "note": "Reducido desde 1080x1920 (CRF 27)"
+        },
+        "poster": {
+          "path": "public/media/posters/04-comprador.webp",
+          "resolution": "1280x720",
+          "bytes": 24506
+        },
+        "posterVertical": {
+          "path": "public/media/posters/04-comprador-vertical.webp",
+          "resolution": "540x960",
+          "bytes": 16700
+        }
+      },
+      "audio": "Sí (AAC). Notas de voz SINTÉTICAS, no voces humanas.",
+      "subtitles": "No hay archivo de subtítulos. Los rótulos están integrados en la imagen del video.",
+      "nature": "Grabación real de pantalla de un entorno de pruebas: IA real, chat de WhatsApp SIMULADO (no es Meta ni YCloud), datos ficticios. Se recortaron esperas muertas entre turnos; ninguna respuesta se generó ni se editó.",
+      "sensitiveData": "Ninguno detectado: clientes, productos y teléfonos (+591 700 0000X) son ficticios. El pie de cada video muestra el SHA del candidato interno y el número de migraciones.",
+      "commercialFitness": "Apto con reservas: ver docs/media-manifest.md (títulos incrustados dicen «YUPPI»; pie técnico interno)."
+    },
+    {
+      "id": "farmacia",
+      "title": "YUPI en una farmacia",
+      "section": "Farmacias (página /farmacias y demostración)",
+      "content": "Venta por presentación, ambigüedad de concentración, lotes con vencimiento y límite clínico",
+      "durationSeconds": 56.6,
+      "source": {
+        "horizontal": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/05-farmacia.mp4",
+        "vertical": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/05-farmacia_vertical.mp4",
+        "webmNotUsed": [
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/05-farmacia.webm",
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/05-farmacia_vertical.webm"
+        ],
+        "thumbnail": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/05-farmacia.jpg",
+        "originalFormat": "MP4 H.264 + AAC, 1920x1080 (horizontal) y 1080x1920 (vertical); también WebM",
+        "originalBytes": {
+          "horizontal": 2637860,
+          "vertical": 3444856
+        }
+      },
+      "published": {
+        "horizontal": {
+          "path": "public/media/video/05-farmacia.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "1920x1080",
+          "bytes": 2637860,
+          "note": "Sin recodificar; solo se movió el índice al inicio (faststart)"
+        },
+        "vertical": {
+          "path": "public/media/video/05-farmacia-vertical.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "720x1280",
+          "bytes": 1326422,
+          "note": "Reducido desde 1080x1920 (CRF 27)"
+        },
+        "poster": {
+          "path": "public/media/posters/05-farmacia.webp",
+          "resolution": "1280x720",
+          "bytes": 49536
+        },
+        "posterVertical": {
+          "path": "public/media/posters/05-farmacia-vertical.webp",
+          "resolution": "540x960",
+          "bytes": 39988
+        }
+      },
+      "audio": "Sí (AAC). Notas de voz SINTÉTICAS, no voces humanas.",
+      "subtitles": "No hay archivo de subtítulos. Los rótulos están integrados en la imagen del video.",
+      "nature": "Grabación real de pantalla de un entorno de pruebas: IA real, chat de WhatsApp SIMULADO (no es Meta ni YCloud), datos ficticios. Se recortaron esperas muertas entre turnos; ninguna respuesta se generó ni se editó.",
+      "sensitiveData": "Ninguno detectado: clientes, productos y teléfonos (+591 700 0000X) son ficticios. El pie de cada video muestra el SHA del candidato interno y el número de migraciones.",
+      "commercialFitness": "Apto con reservas: ver docs/media-manifest.md (títulos incrustados dicen «YUPPI»; pie técnico interno)."
+    },
+    {
+      "id": "fiados",
+      "title": "Fiados y cobros al día",
+      "section": "Fiados y abonos",
+      "content": "Fiado, abono con varias deudas, detalle y confirmación; abono por voz",
+      "durationSeconds": 44.47,
+      "source": {
+        "horizontal": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/06-cuentas-por-cobrar.mp4",
+        "vertical": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/06-cuentas-por-cobrar_vertical.mp4",
+        "webmNotUsed": [
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/06-cuentas-por-cobrar.webm",
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/06-cuentas-por-cobrar_vertical.webm"
+        ],
+        "thumbnail": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/06-cuentas-por-cobrar.jpg",
+        "originalFormat": "MP4 H.264 + AAC, 1920x1080 (horizontal) y 1080x1920 (vertical); también WebM",
+        "originalBytes": {
+          "horizontal": 1986375,
+          "vertical": 2681688
+        }
+      },
+      "published": {
+        "horizontal": {
+          "path": "public/media/video/06-cuentas-por-cobrar.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "1920x1080",
+          "bytes": 1986375,
+          "note": "Sin recodificar; solo se movió el índice al inicio (faststart)"
+        },
+        "vertical": {
+          "path": "public/media/video/06-cuentas-por-cobrar-vertical.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "720x1280",
+          "bytes": 1036841,
+          "note": "Reducido desde 1080x1920 (CRF 27)"
+        },
+        "poster": {
+          "path": "public/media/posters/06-cuentas-por-cobrar.webp",
+          "resolution": "1280x720",
+          "bytes": 44776
+        },
+        "posterVertical": {
+          "path": "public/media/posters/06-cuentas-por-cobrar-vertical.webp",
+          "resolution": "540x960",
+          "bytes": 36994
+        }
+      },
+      "audio": "Sí (AAC). Notas de voz SINTÉTICAS, no voces humanas.",
+      "subtitles": "No hay archivo de subtítulos. Los rótulos están integrados en la imagen del video.",
+      "nature": "Grabación real de pantalla de un entorno de pruebas: IA real, chat de WhatsApp SIMULADO (no es Meta ni YCloud), datos ficticios. Se recortaron esperas muertas entre turnos; ninguna respuesta se generó ni se editó.",
+      "sensitiveData": "Ninguno detectado: clientes, productos y teléfonos (+591 700 0000X) son ficticios. El pie de cada video muestra el SHA del candidato interno y el número de migraciones.",
+      "commercialFitness": "Apto con reservas: ver docs/media-manifest.md (títulos incrustados dicen «YUPPI»; pie técnico interno)."
+    },
+    {
+      "id": "humano",
+      "title": "Cuando el comprador pide a una persona",
+      "section": "Atención humana",
+      "content": "El comprador pide una persona; el encargado toma la conversación, responde y devuelve la atención",
+      "durationSeconds": 33.8,
+      "source": {
+        "horizontal": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/07-atencion-humana.mp4",
+        "vertical": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/07-atencion-humana_vertical.mp4",
+        "webmNotUsed": [
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/07-atencion-humana.webm",
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/07-atencion-humana_vertical.webm"
+        ],
+        "thumbnail": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/07-atencion-humana.jpg",
+        "originalFormat": "MP4 H.264 + AAC, 1920x1080 (horizontal) y 1080x1920 (vertical); también WebM",
+        "originalBytes": {
+          "horizontal": 1049555,
+          "vertical": 1248191
+        }
+      },
+      "published": {
+        "horizontal": {
+          "path": "public/media/video/07-atencion-humana.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "1920x1080",
+          "bytes": 1049555,
+          "note": "Sin recodificar; solo se movió el índice al inicio (faststart)"
+        },
+        "vertical": {
+          "path": "public/media/video/07-atencion-humana-vertical.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "720x1280",
+          "bytes": 490874,
+          "note": "Reducido desde 1080x1920 (CRF 27)"
+        },
+        "poster": {
+          "path": "public/media/posters/07-atencion-humana.webp",
+          "resolution": "1280x720",
+          "bytes": 44754
+        },
+        "posterVertical": {
+          "path": "public/media/posters/07-atencion-humana-vertical.webp",
+          "resolution": "540x960",
+          "bytes": 32858
+        }
+      },
+      "audio": "Sí (AAC). Notas de voz SINTÉTICAS, no voces humanas.",
+      "subtitles": "No hay archivo de subtítulos. Los rótulos están integrados en la imagen del video.",
+      "nature": "Grabación real de pantalla de un entorno de pruebas: IA real, chat de WhatsApp SIMULADO (no es Meta ni YCloud), datos ficticios. Se recortaron esperas muertas entre turnos; ninguna respuesta se generó ni se editó.",
+      "sensitiveData": "Ninguno detectado: clientes, productos y teléfonos (+591 700 0000X) son ficticios. El pie de cada video muestra el SHA del candidato interno y el número de migraciones.",
+      "commercialFitness": "Apto con reservas: ver docs/media-manifest.md (títulos incrustados dicen «YUPPI»; pie técnico interno)."
+    },
+    {
+      "id": "consola",
+      "title": "La consola del dueño",
+      "section": "Consola administrativa",
+      "content": "Cifras, existencias, fiados, productos y descarga de reportes PDF/CSV",
+      "durationSeconds": 99.77,
+      "source": {
+        "horizontal": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/08-consola.mp4",
+        "vertical": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/08-consola_vertical.mp4",
+        "webmNotUsed": [
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/08-consola.webm",
+          "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/08-consola_vertical.webm"
+        ],
+        "thumbnail": "E:/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales/08-consola.jpg",
+        "originalFormat": "MP4 H.264 + AAC, 1920x1080 (horizontal) y 1080x1920 (vertical); también WebM",
+        "originalBytes": {
+          "horizontal": 4844596,
+          "vertical": 4016909
+        }
+      },
+      "published": {
+        "horizontal": {
+          "path": "public/media/video/08-consola.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "1920x1080",
+          "bytes": 4844596,
+          "note": "Sin recodificar; solo se movió el índice al inicio (faststart)"
+        },
+        "vertical": {
+          "path": "public/media/video/08-consola-vertical.mp4",
+          "format": "MP4 H.264 + AAC",
+          "resolution": "720x1280",
+          "bytes": 1696568,
+          "note": "Reducido desde 1080x1920 (CRF 27)"
+        },
+        "poster": {
+          "path": "public/media/posters/08-consola.webp",
+          "resolution": "1280x720",
+          "bytes": 34650
+        },
+        "posterVertical": {
+          "path": "public/media/posters/08-consola-vertical.webp",
+          "resolution": "540x960",
+          "bytes": 20916
+        }
+      },
+      "audio": "Sí (AAC). Notas de voz SINTÉTICAS, no voces humanas.",
+      "subtitles": "No hay archivo de subtítulos. Los rótulos están integrados en la imagen del video.",
+      "nature": "Grabación real de pantalla de un entorno de pruebas: IA real, chat de WhatsApp SIMULADO (no es Meta ni YCloud), datos ficticios. Se recortaron esperas muertas entre turnos; ninguna respuesta se generó ni se editó.",
+      "sensitiveData": "Ninguno detectado: clientes, productos y teléfonos (+591 700 0000X) son ficticios. El pie de cada video muestra el SHA del candidato interno y el número de migraciones.",
+      "commercialFitness": "Apto con reservas: ver docs/media-manifest.md (títulos incrustados dicen «YUPPI»; pie técnico interno)."
+    }
+  ]
+}

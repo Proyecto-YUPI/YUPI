@@ -1,8 +1,11 @@
 node_modules
 dist
+.next
+out
 .env
 .env.*
 !.env.example
 artifacts
 .git
 .gitignore
+scripts
