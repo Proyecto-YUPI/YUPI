@@ -8,4 +8,5 @@ out
 artifacts
 .git
 .gitignore
-scripts
+data
+*.sqlite*

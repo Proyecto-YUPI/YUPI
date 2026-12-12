@@ -43,30 +43,33 @@ npm.cmd test               # pruebas del formulario, del servidor y del simulado
 
 | Variable | Efecto |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Dominio definitivo sin `/` final. **Sin ella no se emiten** canonical, hreflang, `og:url`, `og:image`, JSON-LD de organización ni `sitemap.xml` (para no publicar URLs incorrectas). |
+| `NEXT_PUBLIC_SITE_URL` | Dominio definitivo (`https://yuppi.tecnologia.bo`) sin `/` final. Next lo incorpora al HTML **durante el build**; en Docker es un `ARG` con ese valor por defecto y la imagen falla si no verifica (`scripts/verify-build-env.mjs`, `scripts/verify-seo.mjs`). |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número comercial autorizado (solo dígitos con código de país). Vacío = no aparece ningún enlace a WhatsApp. |
 
 En Docker se pasan con `--build-arg`.
 
-### Correo de solicitudes (Resend, sin cambios de contrato)
+### Solicitudes comerciales (SQLite + Resend)
 
-Variables del servidor: `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `YUPPI_DEMO_RECIPIENT` (ver `.env.example`; los nombres internos no se cambiaron).
+`POST /api/send-demo-request` **guarda primero** la solicitud validada en SQLite (`YUPI_DATA_DIR`, volumen `/data` en Docker) y **después** intenta avisar por correo con Resend. La respuesta distingue recepción de entrega:
 
-`POST /api/send-demo-request` acepta dos formatos:
+```json
+{ "received": true, "id": "…", "duplicate": false, "notification": "sent" | "queued", "sent": true | false }
+```
 
-- **Piloto (nuevo, formulario simplificado):** `name`, `whatsapp`, `industry`, `consent: true`; `business`, `city`, `email`, `message` y `locale` opcionales (se completan en el onboarding). No exige NIT.
-- **Anterior (retrocompatible):** `name`, `business`, `email`, `industry`, `message`, todos obligatorios.
-
-Se conservan honeypot (`website`), límite de 3 solicitudes por IP cada 10 min, tope de 8 KB y respuestas 400/405/413/415/429/502/503. El formulario solo muestra éxito si el servidor respondió 200.
+- La interfaz solo dice «Recibimos tu solicitud» si el servidor confirmó el guardado; si la escritura falla responde `503 storage_unavailable`.
+- Si Resend falla o no está configurado, la solicitud queda guardada (`failed`/`pending`) y se reintenta con backoff (1 min, 5 min, 15 min, 1 h, 6 h; luego `dead`). Tras un reinicio se recuperan los pendientes. Un reintento idéntico del comerciante no crea otra fila.
+- Aceptados: **piloto** (`name`, `whatsapp`, `industry`, `consent: true`; opcionales `business`, `city`, `email`, `message`, `locale`) y el **formato anterior** (`name`, `business`, `email`, `industry`, `message`). Se conservan honeypot (`website`), límite por IP (3 cada 10 min) y global por hora, tope de 8 KB y las respuestas 400/405/413/415/429.
+- Administración local (sin API pública): `docker exec -it <contenedor> node server/leads-cli.js stats|list|show|export|notify-pending|requeue|delete|purge|backup`. Ver [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md) para backup, restauración, retención y rollback.
+- Variables privadas (nombres sin cambios): `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `YUPPI_DEMO_RECIPIENT`. Operativas: `YUPI_DATA_DIR`, `TRUST_PROXY_HOPS` (`1` detrás de Caddy), `LEADS_GLOBAL_MAX_PER_HOUR`.
 
 ## Docker / Caddy
 
 ```bash
-docker build -t yupi-landing --build-arg NEXT_PUBLIC_SITE_URL=https://tu-dominio .
-docker run -p 4173:4173 -e RESEND_API_KEY=… -e RESEND_FROM_EMAIL=… -e YUPPI_DEMO_RECIPIENT=… yupi-landing
+docker build -t yupi-landing .                      # NEXT_PUBLIC_SITE_URL=https://yuppi.tecnologia.bo por defecto; verifica el SEO al compilar
+docker compose -f docker-compose.lab.yml up -d --build   # laboratorio con volumen persistente en 127.0.0.1:4175
 ```
 
-Puerto 4173, `/health` y la integración con el servicio `yupi` de `../inventory-backend/docker-compose.production.yaml` (Caddy) no cambian. Ese compose no está en este repositorio.
+Puerto 4173, `/health` (falla si no hay escritura en el volumen) y la integración con Caddy no cambian. El compose de producción no está en este repositorio: el diff propuesto está en [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md).
 
 ## Medición (privacidad)
 
@@ -78,11 +81,12 @@ Ver [`docs/media-manifest.md`](docs/media-manifest.md). Las demostraciones son g
 
 ## Riesgos y pendientes
 
-1. **Sin persistencia de leads:** cada solicitud llega solo por correo. Si Resend falla o el buzón se pierde, la solicitud se pierde; el formulario lo informa como error. Pendiente decidir una base de datos o un servicio (requiere aprobación).
-2. **Dominio y WhatsApp sin definir:** hasta fijar `NEXT_PUBLIC_SITE_URL` no hay canonical, hreflang, Open Graph absoluto ni sitemap; hasta fijar `NEXT_PUBLIC_WHATSAPP_NUMBER` no hay enlaces a WhatsApp.
-3. **Videos:** la v2.1 usa copias corregidas (marca YUPI, sin pie técnico) generadas con el compositor local; siguen sin archivo de subtítulos y falta la autorización de publicación.
-4. **Aviso de privacidad** redactado sin revisión legal ni correo de contacto oficial.
-5. **Integración real de WhatsApp pendiente:** la página no afirma disponibilidad general ni certificaciones.
-6. **Páginas por rubro solo en español;** el inglés enlaza únicamente la portada y la privacidad.
-7. **Rate limit en memoria:** se reinicia con cada despliegue y depende de `x-forwarded-for` detrás de Caddy.
-8. **Peso del repositorio:** ≈ 27 MB de video versionado. Si crece, mover a almacenamiento externo (requiere aprobación).
+Estado de lanzamiento, bloqueadores y decisión GO/NO-GO: [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md).
+
+1. **Resend sin probar con credenciales reales** (no hay configuración autorizada); las solicitudes ya no se pierden si falla.
+2. **Compose/Caddy de producción no localizado** y posible conflicto del dominio con el BFF del backend.
+3. **Aviso de privacidad** sin revisión legal ni datos del responsable (razón social, domicilio, canal oficial, plazo de conservación).
+4. **Número de WhatsApp comercial pendiente:** hasta definirlo no se muestra ningún enlace a WhatsApp.
+5. **Páginas por rubro solo en español.**
+6. **Rate limit en memoria:** se reinicia con cada despliegue; detrás de Caddy requiere `TRUST_PROXY_HOPS=1`.
+7. **Peso del repositorio:** ≈ 28 MB de video versionado.

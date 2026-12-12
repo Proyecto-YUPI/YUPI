@@ -4,7 +4,7 @@ const rawUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').trim().replace(/\/+$/, '
 /** Dominio público definitivo. Vacío hasta que se defina: sin él no se emiten URLs absolutas. */
 export const SITE_URL = /^https?:\/\/[^\s/]+/i.test(rawUrl) ? rawUrl : '';
 
-export const absoluteUrl = (path = '/') => (SITE_URL ? `${SITE_URL}${path}` : '');
+export const absoluteUrl = (path = '/') => (SITE_URL ? `${SITE_URL}${path === '/' ? '' : path}` : '');
 
 const digits = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, '');
 

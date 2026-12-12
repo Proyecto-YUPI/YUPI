@@ -40,7 +40,7 @@ export function pageMetadata({ lang, title, description, path, alternates }) {
 export function organizationJsonLd() {
   if (!SITE_URL) return null;
   return [
-    { '@context': 'https://schema.org', '@type': 'Organization', name: 'YUPI', url: SITE_URL, logo: absoluteUrl('/yuppi-symbol.svg') },
+    { '@context': 'https://schema.org', '@type': 'Organization', name: 'YUPI', url: SITE_URL, logo: absoluteUrl('/og/yupi-logo-512.png') },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'YUPI', url: SITE_URL, inLanguage: ['es', 'en'] },
   ];
 }

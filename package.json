@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
     "build": "next build",
-    "start": "node server/production-server.js",
+    "start": "node --disable-warning=ExperimentalWarning server/production-server.js",
     "preview": "npm run build && node server/production-server.js",
-    "test": "node --test \"src/**/*.test.js\" \"server/**/*.test.js\"",
-    "media": "bash scripts/prepare-media.sh"
+    "test": "node --disable-warning=ExperimentalWarning --test \"src/**/*.test.js\" \"server/**/*.test.js\"",
+    "media": "bash scripts/prepare-media.sh",
+    "verify:env": "node scripts/verify-build-env.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "leads": "node --disable-warning=ExperimentalWarning server/leads-cli.js"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

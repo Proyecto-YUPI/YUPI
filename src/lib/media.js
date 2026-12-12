@@ -1,7 +1,6 @@
 // Casos de uso con grabación. Los archivos están en /public/media (ver docs/media-manifest.md).
-// `subs`: pistas de subtítulos WebVTT por caso. Hoy no existen (los rótulos están dentro del video);
-// al añadir un archivo en /public/media/subs/<slug>.<idioma>.vtt y declararlo aquí, el reproductor
-// muestra el botón de subtítulos automáticamente.
+// Subtítulos WebVTT (español) generados con scripts/subtitles/generate-subs.mjs a partir de las transcripciones de las
+// notas de voz sintéticas y de los rótulos de cada video. Las mismas pistas sirven a las versiones horizontal y vertical.
 export const CASES = [
   { id: 'principal', slug: '01-demo-principal', duration: '1:02', group: 'featured' },
   { id: 'ventas', slug: '02-ventas', duration: '1:04', group: 'owner' },
@@ -15,9 +14,9 @@ export const CASES = [
 
 export const GROUPS = ['featured', 'owner', 'buyers'];
 
-export const SUBS = {
-  // '01-demo-principal': [{ lang: 'es', label: 'Español', src: '/media/subs/01-demo-principal.es.vtt' }],
-};
+export const SUBS = Object.fromEntries(
+  CASES.map((c) => [c.slug, [{ lang: 'es', label: 'Español', src: `/media/subs/${c.slug}.es.vtt` }]]),
+);
 
 export const mediaFor = (slug) => ({
   video: `/media/video/${slug}.mp4`,

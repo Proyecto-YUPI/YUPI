@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { buildDemoRequestEmail } from './demo-request-email.js';
+import { clientIp } from './client-ip.js';
+import { createNotifier } from './notifier.js';
+import { openStore } from './lead-store.js';
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 3;
@@ -30,14 +30,22 @@ async function readJsonBody(request) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 
+const GLOBAL_MAX_PER_HOUR = Number(process.env.LEADS_GLOBAL_MAX_PER_HOUR || 120);
+const globalHits = [];
+
+/** Límite por IP (3 cada 10 min) y global por hora; la IP sale de clientIp() (no se confía en cabeceras falsificables). */
 export function checkRateLimit(request, now = Date.now()) {
-  const forwardedFor = request.headers?.['x-forwarded-for'];
-  const address = (Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor)?.split(',')[0]?.trim();
-  const ip = address || request.socket?.remoteAddress || 'unknown';
+  const ip = clientIp(request);
+  if (requestsByIp.size > 5000) {
+    for (const [key, hits] of requestsByIp) if (!hits.some((t) => now - t < WINDOW_MS)) requestsByIp.delete(key);
+  }
+  while (globalHits.length && now - globalHits[0] > 3_600_000) globalHits.shift();
+  if (globalHits.length >= GLOBAL_MAX_PER_HOUR) return false;
   const recent = (requestsByIp.get(ip) ?? []).filter((timestamp) => now - timestamp < WINDOW_MS);
   if (recent.length >= MAX_PER_WINDOW) return false;
   recent.push(now);
   requestsByIp.set(ip, recent);
+  globalHits.push(now);
   return true;
 }
 
@@ -99,6 +107,21 @@ export function validate(payload) {
   return values;
 }
 
+let runtime;
+/** Base de datos + notificador del proceso (se abren al primer uso; los datos viven en YUPI_DATA_DIR). */
+export function getRuntime() {
+  if (!runtime) {
+    const store = openStore();
+    runtime = { store, notifier: createNotifier({ store }) };
+  }
+  return runtime;
+}
+export function setRuntimeForTests(value) { runtime = value; }
+
+/**
+ * 1) valida, 2) guarda de forma durable, 3) intenta avisar por correo.
+ * La respuesta distingue recepción (`received`, solo si la escritura quedó confirmada) de la entrega del aviso (`notification`).
+ */
 export async function sendDemoRequest(request) {
   if (request.method !== 'POST') return { status: 405, body: { error: 'Method not allowed.' } };
   if (!request.headers?.['content-type']?.includes('application/json')) {
@@ -121,49 +144,34 @@ export async function sendDemoRequest(request) {
   if (!values) return { status: 400, body: { error: 'Please check the form fields.' } };
   if (!checkRateLimit(request)) return { status: 429, body: { error: 'Please wait before sending another request.' } };
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL;
-  const recipient = process.env.YUPPI_DEMO_RECIPIENT;
-  if (!apiKey || !from || !recipient) {
-    return { status: 503, body: { error: 'Email delivery is not configured.' } };
-  }
-
-  const { html, text: plain } = buildDemoRequestEmail(values);
-  const logoPath = fileURLToPath(new URL('../public/yuppi-symbol.svg', import.meta.url));
-  const logo = readFileSync(logoPath).toString('base64');
-
+  let stored;
+  let rt;
   try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from,
-        to: [recipient],
-        ...(values.email ? { reply_to: values.email } : {}),
-        subject: values.mode === 'pilot' ? 'Nueva solicitud del piloto · YUPI' : 'Nueva solicitud de demostración · YUPI',
-        text: plain,
-        html,
-        attachments: [{
-          filename: 'yuppi-logo.svg',
-          content: logo,
-          content_type: 'image/svg+xml',
-          content_id: 'yuppi-logo',
-        }],
-      }),
-    });
-    if (!response.ok) return { status: 502, body: { error: 'Email delivery failed.' } };
-    return { status: 200, body: { sent: true } };
+    rt = getRuntime();
+    stored = rt.store.insertLead(values);
   } catch {
-    return { status: 502, body: { error: 'Email delivery failed.' } };
+    // Sin escritura durable no se afirma que la solicitud fue recibida.
+    console.error('[leads] storage_unavailable');
+    return { status: 503, body: { error: 'storage_unavailable' } };
   }
+  console.log(`[leads] stored id=${stored.id} duplicate=${stored.duplicate}`);
+
+  let notification = stored.status === 'sent' ? 'sent' : 'queued';
+  if (!stored.duplicate || stored.status !== 'sent') {
+    try {
+      const outcome = await rt.notifier.attempt(stored.id);
+      notification = outcome === 'sent' ? 'sent' : 'queued';
+    } catch {
+      notification = 'queued';
+    }
+  }
+  return { status: 200, body: { received: true, id: stored.id, duplicate: stored.duplicate, notification, sent: notification === 'sent' } };
 }
 
 export function replyJson(response, status, body) {
   response.statusCode = status;
   response.setHeader('Content-Type', 'application/json; charset=utf-8');
   response.setHeader('Cache-Control', 'no-store');
+  response.setHeader('X-Content-Type-Options', 'nosniff');
   response.end(JSON.stringify(body));
 }

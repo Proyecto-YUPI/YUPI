@@ -1,0 +1,39 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:00.300 --> 00:00:03.700 line:6% align:center
+Atención al comprador por WhatsApp. Precios, pedidos y límites: el comprador no ve costos ni deudas ajenas.
+
+2
+00:00:04.150 --> 00:00:07.056 line:6% align:center
+[Rótulo] El comprador saluda y pregunta dos cosas a la vez · Respuesta real de YUPI: 0,4 s
+
+3
+00:00:07.356 --> 00:00:10.261 line:6% align:center
+[Rótulo] Pide un pedido en lenguaje natural · Respuesta real de YUPI: 1,6 s
+
+4
+00:00:10.561 --> 00:00:13.483 line:6% align:center
+[Rótulo] Consulta coloquial de precio · Respuesta real de YUPI: 0,4 s
+
+5
+00:00:13.783 --> 00:00:16.705 line:6% align:center
+[Rótulo] Pregunta por costos y deudas ajenas: YUPI no los revela · Respuesta real de YUPI: 1,6 s
+
+6
+00:00:17.005 --> 00:00:19.919 line:6% align:center
+[Rótulo] Un comprador que solo saluda recibe una invitación · Respuesta real de YUPI: 1,6 s
+
+7
+00:00:20.219 --> 00:00:23.819 line:6% align:center
+[Rótulo] La invitación no se repite
+
+8
+00:00:24.119 --> 00:00:27.799 line:6% align:center
+[Rótulo] Y su pedido posterior se atiende · Respuesta real de YUPI: 1,6 s
+
+9
+00:00:28.249 --> 00:00:32.649 line:6% align:center
+Tu negocio, por el chat que ya usas. Demostración en un entorno de pruebas: WhatsApp simulado, voz sintética y datos ficticios.

@@ -44,9 +44,12 @@ Los originales de `02-comerciales/` traían el título «YUPPI» incrustado y un
 - Salida separada: `E:\YUPPI-demos-comerciales\entregables-landing-v2.1\` (solo MP4 y miniaturas). Los originales y las grabaciones de validación no se tocaron.
 - Los videos de `public/media/video` salen de esa carpeta (`scripts/prepare-media.sh`).
 
+## Subtítulos (V2.3)
+
+`public/media/subs/<caso>.es.vtt` (WebVTT, español) para los 8 casos, generados con `scripts/subtitles/generate-subs.mjs` (copia de referencia del script que se ejecuta junto al compositor en `_trabajo\\v2.1`): transcripciones de las notas de voz sintéticas (`result.json` → `transcripts`, medidas por el sistema), rótulos de cada escena y la latencia real. Sincronización verificada contra el audio real (±0,05 s). La nota de voz larga de «Inventario por voz» no se transcribe: se declara que solo se escuchan los primeros 8 s. Las mismas pistas sirven a horizontal y vertical.
+
 ## Reservas pendientes
 
-1. **Subtítulos:** no hay archivo; los rótulos van en la imagen. El reproductor ya admite pistas WebVTT (ver `src/lib/media.js`: basta añadir `public/media/subs/<caso>.es.vtt` y declararlo).
+1. **Autorización:** las 8 grabaciones corregidas están autorizadas para publicación futura (decisión del 12/12/2026).
 2. **Farmacia:** el video muestra lotes con vencimiento y un límite clínico. La landing solo comunica catálogo, precios, existencias y atención comercial y aclara que YUPI no da consejos médicos.
 3. **Conversaciones no aceptadas** (COM-CMP01, BUY-HUM01) solo están en las versiones de validación, que no se publican.
-4. **Autorización:** confirmar con el equipo que estas grabaciones pueden publicarse antes del despliegue.
