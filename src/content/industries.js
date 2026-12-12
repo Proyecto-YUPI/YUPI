@@ -1,5 +1,5 @@
 // Páginas por rubro (solo español). Contenido propio de cada rubro; los casos de la grabación
-// asociada son los reales del entorno de pruebas.
+// asociada son ejemplos de uso reales.
 const industries = {
   ferreterias: {
     slug: 'ferreterias',
@@ -22,7 +22,7 @@ const industries = {
     ],
     points: ['Ventas al contado, mixtas o fiadas', 'Existencias por producto, siempre a mano', 'Aviso cuando no alcanza el stock', 'Reporte de inventario en PDF y de ventas en CSV'],
     faqTitle: 'Antes de empezar',
-    note: 'En el piloto armamos juntos tu catálogo: tú nos dices cómo llamas a cada producto en tu ferretería.',
+    note: 'Armamos juntos tu catálogo: tú nos dices cómo llamas a cada producto en tu ferretería.',
   },
   tiendas: {
     slug: 'tiendas',
@@ -53,7 +53,7 @@ const industries = {
     where: 'en tu distribuidora.',
     meta: {
       title: 'YUPI para distribuidores y mayoristas — mercadería, pedidos y cuentas por cobrar',
-      description: 'Ordena la mercadería que entra, los pedidos de tus clientes y las cuentas por cobrar con conversaciones. Programa piloto de YUPI para distribuidores en Bolivia.',
+      description: 'Ordena la mercadería que entra, los pedidos de tus clientes y las cuentas por cobrar con conversaciones. Pensado para distribuidores en Bolivia.',
     },
     eyebrow: 'Para distribuidores',
     title: ['Mucha mercadería.', 'Muchos clientes. Un solo orden.'],
@@ -68,7 +68,7 @@ const industries = {
     ],
     points: ['Ingreso de mercadería por voz', 'Pedidos de compradores por conversación', 'Cuentas por cobrar con abonos', 'Toma de conversación por una persona cuando hace falta'],
     faqTitle: 'Antes de empezar',
-    note: 'Este rubro está en exploración: en el piloto probamos contigo qué flujos necesitas primero.',
+    note: 'Definimos contigo qué flujos necesitas primero.',
   },
   farmacias: {
     slug: 'farmacias',
