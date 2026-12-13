@@ -1,14 +1,16 @@
 # YUPI — Production readiness (V2.3)
 
+> **Actualización 13/12/2026:** `yuppi.tecnologia.bo` ya apunta a **Vercel** (el apex redirige a `https://www.yuppi.tecnologia.bo`, que es el dominio primario y el canonical). La ruta de publicación prevista es Vercel: ver [VERCEL.md](VERCEL.md). Esta guía describe la alternativa Docker/Caddy, que se conserva.
+
 **Estado:** PRODUCTION CANDIDATE · LOCAL VERIFIED · NOT PUBLISHED
-**Dominio:** `https://yuppi.tecnologia.bo` · **Rama:** `feat/commercial-landing-redesign`
+**Dominio:** `https://www.yuppi.tecnologia.bo` · **Rama:** `feat/commercial-landing-redesign`
 **Decisión:** **NO-GO para publicar hoy; GO técnico condicionado a cerrar los bloqueadores B1–B5** (sección 11).
 
 ## 1. Qué se verificó (local, con datos ficticios)
 
 | Área | Evidencia |
 | --- | --- |
-| Build con dominio | `NEXT_PUBLIC_SITE_URL=https://yuppi.tecnologia.bo`; `scripts/verify-seo.mjs` valida el HTML exportado (8 páginas, sitemap de 8 URLs, JSON-LD, hreflang, OG absoluto) y **falla la compilación Docker** si algo no coincide |
+| Build con dominio | `NEXT_PUBLIC_SITE_URL=https://www.yuppi.tecnologia.bo`; `scripts/verify-seo.mjs` valida el HTML exportado (8 páginas, sitemap de 8 URLs, JSON-LD, hreflang, OG absoluto) y **falla la compilación Docker** si algo no coincide |
 | Persistencia | SQLite (`node:sqlite`, sin dependencias nuevas) en el volumen `/data`; guarda **antes** de avisar; id único, fecha, estado, intentos, último error sanitizado, huella anti-duplicados, backoff y recuperación tras reinicio |
 | Resend | Éxito, fallo, tiempo agotado y sin configuración probados con mocks y en Docker con credenciales ficticias y el host de Resend redirigido a 127.0.0.1. **No se envió ningún correo real** |
 | Reinicio | `docker restart` y `down`/`up` conservan datos y estado; el reintento automático ocurre tras el backoff |
@@ -24,7 +26,7 @@
 
 | Variable | Valor | Notas |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://yuppi.tecnologia.bo` | Next la incorpora al HTML en `next build`. En Docker es `ARG` con ese valor por defecto y `verify-build-env.mjs` + `verify-seo.mjs` fallan la imagen si falta o no coincide. Pasarla solo al ejecutar **no** cambia el HTML |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.yuppi.tecnologia.bo` | Next la incorpora al HTML en `next build`. En Docker es `ARG` con ese valor por defecto y `verify-build-env.mjs` + `verify-seo.mjs` fallan la imagen si falta o no coincide. Pasarla solo al ejecutar **no** cambia el HTML |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | *(vacío)* | Pendiente de número autorizado. Vacío = no se renderiza ningún enlace a WhatsApp. No cambiar el mensaje de «conexión en preparación» hasta que exista la integración |
 
 ### Privadas (en ejecución; nunca en build args, HTML ni Git)
@@ -52,7 +54,7 @@ services:
     build:
       context: ../YUPI                     # ajustar a la ruta real del repositorio de la landing
       args:
-        NEXT_PUBLIC_SITE_URL: https://yuppi.tecnologia.bo
+        NEXT_PUBLIC_SITE_URL: https://www.yuppi.tecnologia.bo
         NEXT_PUBLIC_WHATSAPP_NUMBER: ""
     image: yupi-landing:${YUPI_LANDING_TAG:?etiqueta inmutable, p. ej. v2.3-a1b2c3d}
     restart: unless-stopped
@@ -83,6 +85,10 @@ volumes:
 
 ```caddyfile
 yuppi.tecnologia.bo {
+	redir https://www.yuppi.tecnologia.bo{uri} permanent
+}
+
+www.yuppi.tecnologia.bo {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
 	@api path /api/*
@@ -98,7 +104,7 @@ Caddy **sustituye** `X-Forwarded-For` por la dirección real del visitante cuand
 1. En la máquina de despliegue: `git fetch` y `git checkout <SHA aprobado>` del repositorio de la landing.
 2. Variables privadas en el almacén de secretos del servidor (no en Git ni en `build.args`).
 3. `docker compose build yupi` (la imagen falla si el dominio o el SEO no verifican).
-4. `docker compose up -d yupi` y comprobar `docker inspect --format '{{.State.Health.Status}}' <contenedor>` = `healthy` y `curl -s https://yuppi.tecnologia.bo/health` → `{"status":"ok","storage":"ok",...}`.
+4. `docker compose up -d yupi` y comprobar `docker inspect --format '{{.State.Health.Status}}' <contenedor>` = `healthy` y `curl -s https://www.yuppi.tecnologia.bo/health` → `{"status":"ok","storage":"ok",...}`.
 5. Recorrer el checklist posterior al lanzamiento (sección 9).
 
 ## 5. Persistencia, retención y administración
@@ -161,7 +167,7 @@ No se probó un envío real. Procedimiento exacto, con autorización y datos fic
 - [ ] Revisión legal del aviso de privacidad.
 
 **Después del lanzamiento**
-- [ ] `https://yuppi.tecnologia.bo` responde 200 con HTTPS válido; `/en`, 4 páginas de rubro y `/privacidad` 200; ruta inexistente 404.
+- [ ] `https://www.yuppi.tecnologia.bo` responde 200 con HTTPS válido; `/en`, 4 páginas de rubro y `/privacidad` 200; ruta inexistente 404.
 - [ ] `curl -I` muestra `Strict-Transport-Security` (Caddy) y las cabeceras de seguridad del servidor.
 - [ ] Un video se reproduce con seek (206) y con subtítulos.
 - [ ] Formulario con datos ficticios → solicitud guardada y correo recibido; eliminarla.

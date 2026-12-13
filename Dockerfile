@@ -8,7 +8,7 @@ ENV HUSKY=0 \
 
 # Valores de compilación públicos (no son secretos). Número de WhatsApp vacío = no se muestra ningún enlace a WhatsApp.
 # Dominio definitivo. Debe estar disponible en la COMPILACIÓN (Next lo incorpora al HTML); no basta con pasarlo al ejecutar.
-ARG NEXT_PUBLIC_SITE_URL="https://yuppi.tecnologia.bo"
+ARG NEXT_PUBLIC_SITE_URL="https://www.yuppi.tecnologia.bo"
 ARG NEXT_PUBLIC_WHATSAPP_NUMBER=""
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_WHATSAPP_NUMBER=$NEXT_PUBLIC_WHATSAPP_NUMBER

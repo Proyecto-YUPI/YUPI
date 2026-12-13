@@ -43,7 +43,7 @@ npm.cmd test               # pruebas del formulario, del servidor y del simulado
 
 | Variable | Efecto |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Dominio definitivo (`https://yuppi.tecnologia.bo`) sin `/` final. Next lo incorpora al HTML **durante el build**; en Docker es un `ARG` con ese valor por defecto y la imagen falla si no verifica (`scripts/verify-build-env.mjs`, `scripts/verify-seo.mjs`). |
+| `NEXT_PUBLIC_SITE_URL` | Dominio definitivo (`https://www.yuppi.tecnologia.bo`) sin `/` final. Next lo incorpora al HTML **durante el build**; en Docker es un `ARG` con ese valor por defecto y la imagen falla si no verifica (`scripts/verify-build-env.mjs`, `scripts/verify-seo.mjs`). |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número comercial autorizado (solo dígitos con código de país). Vacío = no aparece ningún enlace a WhatsApp. |
 
 En Docker se pasan con `--build-arg`.
@@ -62,10 +62,14 @@ En Docker se pasan con `--build-arg`.
 - Administración local (sin API pública): `docker exec -it <contenedor> node server/leads-cli.js stats|list|show|export|notify-pending|requeue|delete|purge|backup`. Ver [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md) para backup, restauración, retención y rollback.
 - Variables privadas (nombres sin cambios): `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `YUPPI_DEMO_RECIPIENT`. Operativas: `YUPI_DATA_DIR`, `TRUST_PROXY_HOPS` (`1` detrás de Caddy), `LEADS_GLOBAL_MAX_PER_HOUR`.
 
+## Vercel
+
+`vercel.json`, `api/` y `server/lead-store-redis.js` preparan la publicación en Vercel (exportación estática + funciones + Upstash Redis como almacén durable). Hallazgos, configuración externa y bloqueadores: [docs/VERCEL.md](docs/VERCEL.md). El dominio primario es `https://www.yuppi.tecnologia.bo` (el apex redirige a `www`).
+
 ## Docker / Caddy
 
 ```bash
-docker build -t yupi-landing .                      # NEXT_PUBLIC_SITE_URL=https://yuppi.tecnologia.bo por defecto; verifica el SEO al compilar
+docker build -t yupi-landing .                      # NEXT_PUBLIC_SITE_URL=https://www.yuppi.tecnologia.bo por defecto; verifica el SEO al compilar
 docker compose -f docker-compose.lab.yml up -d --build   # laboratorio con volumen persistente en 127.0.0.1:4175
 ```
 

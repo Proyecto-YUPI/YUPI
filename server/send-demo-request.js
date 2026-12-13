@@ -1,6 +1,6 @@
 import { clientIp } from './client-ip.js';
 import { createNotifier } from './notifier.js';
-import { openStore } from './lead-store.js';
+import { openStore } from './lead-store-factory.js';
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 3;
@@ -142,13 +142,14 @@ export async function sendDemoRequest(request) {
 
   const values = validate(payload);
   if (!values) return { status: 400, body: { error: 'Please check the form fields.' } };
-  if (!checkRateLimit(request)) return { status: 429, body: { error: 'Please wait before sending another request.' } };
-
   let stored;
   let rt;
   try {
     rt = getRuntime();
-    stored = rt.store.insertLead(values);
+    // En Vercel no hay memoria compartida entre instancias: el límite vive en la base compartida.
+    const allowed = rt.store.rateLimit ? await rt.store.rateLimit(clientIp(request)) : checkRateLimit(request);
+    if (!allowed) return { status: 429, body: { error: 'Please wait before sending another request.' } };
+    stored = await rt.store.insertLead(values);
   } catch {
     // Sin escritura durable no se afirma que la solicitud fue recibida.
     console.error('[leads] storage_unavailable');

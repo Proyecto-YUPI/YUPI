@@ -1,4 +1,3 @@
-import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomUUID } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -53,6 +52,8 @@ export function sanitizeError(code) {
 }
 
 export function openStore(dir = process.env.YUPI_DATA_DIR || './data', { fileName = 'leads.sqlite' } = {}) {
+  if (process.env.VERCEL) throw new Error('SQLite no es durable en Vercel (sistema de archivos efímero): usa la base compartida (Redis).');
+  const { DatabaseSync } = process.getBuiltinModule('node:sqlite'); // carga diferida: en Vercel no se usa
   const base = resolve(dir);
   // El volumen debe estar fuera de public/ y de out/ para que nunca se sirva como estático.
   if (/[\\/](public|out)([\\/]|$)/.test(base)) throw new Error('YUPI_DATA_DIR no puede estar dentro de public/ ni out/.');

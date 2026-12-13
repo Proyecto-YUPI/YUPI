@@ -13,7 +13,7 @@
 //   backup <archivo>                      copia consistente de la base (el destino no debe existir)
 import { chmodSync, writeFileSync } from 'node:fs';
 import { createNotifier } from './notifier.js';
-import { openStore } from './lead-store.js';
+import { openStore } from './lead-store-factory.js';
 
 const [command, ...rest] = process.argv.slice(2);
 const flags = {};
@@ -41,9 +41,9 @@ function usage() {
 const store = openStore();
 try {
   switch (command) {
-    case 'stats': console.log(JSON.stringify(store.stats(), null, 2)); break;
+    case 'stats': console.log(JSON.stringify(await store.stats(), null, 2)); break;
     case 'list': {
-      const rows = store.list({ status: flags.status === true ? undefined : flags.status, limit: Number(flags.limit || 50) });
+      const rows = await store.list({ status: flags.status === true ? undefined : flags.status, limit: Number(flags.limit || 50) });
       for (const r of rows) {
         console.log([r.id, r.created_at, r.notify_status, `intentos=${r.notify_attempts}`, r.name, flags.full ? r.whatsapp : mask(r.whatsapp_digits), r.industry, r.last_error ?? ''].join('\t'));
       }
@@ -51,12 +51,12 @@ try {
       break;
     }
     case 'show': {
-      const row = store.getLead(positional[0]);
+      const row = await store.getLead(positional[0]);
       if (!row) { console.error('No existe.'); process.exitCode = 1; } else console.log(JSON.stringify(row, null, 2));
       break;
     }
     case 'export': {
-      const rows = store.all();
+      const rows = await store.all();
       const format = flags.format === 'json' ? 'json' : 'csv';
       const body = format === 'json'
         ? JSON.stringify(rows, null, 2)
@@ -69,28 +69,28 @@ try {
     case 'notify-pending': {
       const notifier = createNotifier({ store });
       await notifier.tick(Number.MAX_SAFE_INTEGER);
-      console.log(JSON.stringify(store.stats()));
+      console.log(JSON.stringify(await store.stats()));
       break;
     }
-    case 'requeue': console.log(`${flags['all-dead'] ? store.requeueDead() : store.requeue(positional[0])} solicitudes vueltas a poner en cola`); break;
-    case 'delete': console.log(`${store.deleteLead(positional[0])} eliminadas`); break;
+    case 'requeue': console.log(`${flags['all-dead'] ? await store.requeueDead() : await store.requeue(positional[0])} solicitudes vueltas a poner en cola`); break;
+    case 'delete': console.log(`${await store.deleteLead(positional[0])} eliminadas`); break;
     case 'delete-whatsapp': {
       const digits = String(positional[0] ?? '').replace(/\D/g, '');
       if (digits.length < 7) { console.error('Indica el número completo.'); process.exitCode = 1; break; }
-      console.log(`${store.deleteByDigits(digits)} eliminadas`);
+      console.log(`${await store.deleteByDigits(digits)} eliminadas`);
       break;
     }
     case 'purge': {
       const days = Number(flags['older-than-days']);
       if (!Number.isFinite(days) || days < 1) { console.error('Indica --older-than-days N (N ≥ 1).'); process.exitCode = 1; break; }
       const cutoff = new Date(Date.now() - days * 86_400_000).toISOString();
-      if (flags['dry-run']) console.log(`${store.countOlderThan(cutoff)} solicitudes se eliminarían (anteriores a ${cutoff}).`);
-      else console.log(`${store.purgeOlderThan(cutoff)} solicitudes eliminadas (anteriores a ${cutoff}).`);
+      if (flags['dry-run']) console.log(`${await store.countOlderThan(cutoff)} solicitudes se eliminarían (anteriores a ${cutoff}).`);
+      else console.log(`${await store.purgeOlderThan(cutoff)} solicitudes eliminadas (anteriores a ${cutoff}).`);
       break;
     }
     case 'backup': {
       if (!positional[0]) { console.error('Indica el archivo de destino.'); process.exitCode = 1; break; }
-      console.log(`Copia creada: ${store.backupTo(positional[0])}`);
+      console.log(`Copia creada: ${await store.backupTo(positional[0])}`);
       break;
     }
     default: usage();

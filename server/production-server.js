@@ -19,8 +19,8 @@ const server = createServer(async (request, response) => {
       // El healthcheck falla si no se puede escribir en el volumen de solicitudes. Solo expone contadores, sin datos personales.
       try {
         const { store } = getRuntime();
-        store.checkWritable();
-        const stats = store.stats();
+        await store.checkWritable();
+        const stats = await store.stats();
         replyJson(response, 200, { status: 'ok', storage: 'ok', pendingNotifications: stats.pending + stats.failed, deadNotifications: stats.dead });
       } catch {
         replyJson(response, 503, { status: 'degraded', storage: 'error' });

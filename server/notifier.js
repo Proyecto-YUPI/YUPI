@@ -45,22 +45,22 @@ export function createNotifier({ store, send = sendNotification, log = (line) =>
 
   async function attempt(id) {
     if (inflight.has(id)) return 'inflight';
-    const row = store.getLead(id);
+    const row = await store.getLead(id);
     if (!row || row.notify_status === 'sent' || row.notify_status === 'dead') return row?.notify_status ?? 'missing';
     inflight.add(id);
     try {
       const result = await send(id, store.valuesOf(row));
       if (result.ok) {
-        store.markSent(id);
+        await store.markSent(id);
         log(`[leads] notify id=${id} status=sent`);
         return 'sent';
       }
       if (result.deferred) {
-        store.markDeferred(id, result.code);
+        await store.markDeferred(id, result.code);
         log(`[leads] notify id=${id} status=deferred reason=${result.code}`);
         return 'pending';
       }
-      const { attempts, dead } = store.markFailure(id, result.code);
+      const { attempts, dead } = await store.markFailure(id, result.code);
       log(`[leads] notify id=${id} status=${dead ? 'dead' : 'failed'} attempts=${attempts} reason=${result.code}`);
       return dead ? 'dead' : 'failed';
     } finally {
@@ -69,7 +69,7 @@ export function createNotifier({ store, send = sendNotification, log = (line) =>
   }
 
   async function tick(now = Date.now()) {
-    for (const row of store.dueNotifications(now, 5)) await attempt(row.id);
+    for (const row of await store.dueNotifications(now, 5)) await attempt(row.id);
   }
 
   function start(intervalMs = 30_000) {

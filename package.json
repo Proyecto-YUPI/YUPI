@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
-    "build": "next build",
+    "build": "next build && node scripts/rsc-aliases.mjs",
     "start": "node --disable-warning=ExperimentalWarning server/production-server.js",
     "preview": "npm run build && node server/production-server.js",
     "test": "node --disable-warning=ExperimentalWarning --test \"src/**/*.test.js\" \"server/**/*.test.js\"",
@@ -29,6 +29,6 @@
     "tailwindcss": "^4.0.0"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": "22.x"
   }
 }
