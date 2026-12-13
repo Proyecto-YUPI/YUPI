@@ -13,7 +13,7 @@
 //   backup <archivo>                      copia consistente de la base (el destino no debe existir)
 import { chmodSync, writeFileSync } from 'node:fs';
 import { createNotifier } from './notifier.js';
-import { openStore } from './lead-store-factory.js';
+import { openStore } from './lead-store.js';
 
 const [command, ...rest] = process.argv.slice(2);
 const flags = {};

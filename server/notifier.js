@@ -6,7 +6,9 @@ export const resendConfigured = (env = process.env) => Boolean(env.RESEND_API_KE
 
 let logoBase64;
 const logo = () => {
-  logoBase64 ??= readFileSync(fileURLToPath(new URL('../public/yuppi-symbol.svg', import.meta.url))).toString('base64');
+  if (logoBase64 === undefined) {
+    try { logoBase64 = readFileSync(fileURLToPath(new URL('../public/yuppi-symbol.svg', import.meta.url))).toString('base64'); } catch { logoBase64 = null; }
+  }
   return logoBase64;
 };
 
@@ -29,7 +31,7 @@ export async function sendNotification(id, values, { fetchImpl = globalThis.fetc
         subject: values.mode === 'pilot' ? 'Nueva solicitud del piloto · YUPI' : 'Nueva solicitud de demostración · YUPI',
         text,
         html,
-        attachments: [{ filename: 'yuppi-logo.svg', content: logo(), content_type: 'image/svg+xml', content_id: 'yuppi-logo' }],
+        ...(logo() ? { attachments: [{ filename: 'yuppi-logo.svg', content: logo(), content_type: 'image/svg+xml', content_id: 'yuppi-logo' }] } : {}),
       }),
     });
     if (!response.ok) return { ok: false, code: `resend_http_${response.status}` };

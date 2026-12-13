@@ -1,6 +1,6 @@
 import { clientIp } from './client-ip.js';
-import { createNotifier } from './notifier.js';
-import { openStore } from './lead-store-factory.js';
+import { createNotifier, sendNotification } from './notifier.js';
+import { fingerprintOf, openStore } from './lead-store.js';
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 3;
@@ -108,11 +108,19 @@ export function validate(payload) {
 }
 
 let runtime;
-/** Base de datos + notificador del proceso (se abren al primer uso; los datos viven en YUPI_DATA_DIR). */
+/**
+ * Dos modos:
+ *  - Directo (Vercel o YUPI_MODE=direct): no hay almacenamiento durable; se envía el correo con Resend y solo se
+ *    confirma si Resend aceptó el envío.
+ *  - Con almacén (Docker): SQLite en YUPI_DATA_DIR, guardado antes del aviso (ver docs/PRODUCTION-READINESS.md).
+ */
 export function getRuntime() {
   if (!runtime) {
-    const store = openStore();
-    runtime = { store, notifier: createNotifier({ store }) };
+    if (process.env.VERCEL || process.env.YUPI_MODE === 'direct') runtime = { direct: true };
+    else {
+      const store = openStore();
+      runtime = { store, notifier: createNotifier({ store }) };
+    }
   }
   return runtime;
 }
@@ -142,13 +150,29 @@ export async function sendDemoRequest(request) {
 
   const values = validate(payload);
   if (!values) return { status: 400, body: { error: 'Please check the form fields.' } };
-  let stored;
+  if (!checkRateLimit(request)) return { status: 429, body: { error: 'Please wait before sending another request.' } };
+
   let rt;
   try {
     rt = getRuntime();
-    // En Vercel no hay memoria compartida entre instancias: el límite vive en la base compartida.
-    const allowed = rt.store.rateLimit ? await rt.store.rateLimit(clientIp(request)) : checkRateLimit(request);
-    if (!allowed) return { status: 429, body: { error: 'Please wait before sending another request.' } };
+  } catch {
+    console.error('[leads] storage_unavailable');
+    return { status: 503, body: { error: 'storage_unavailable' } };
+  }
+
+  if (rt.direct) {
+    // Sin base de datos: solo se confirma si el correo fue aceptado por Resend. La clave de idempotencia sale del contenido,
+    // así un reintento del comerciante no duplica el aviso.
+    const id = fingerprintOf(values).slice(0, 32);
+    const result = await sendNotification(id, values);
+    console.log(`[leads] direct status=${result.ok ? 'sent' : 'failed'}${result.ok ? '' : ` reason=${result.code}`}`);
+    if (result.ok) return { status: 200, body: { received: true, sent: true, notification: 'sent' } };
+    if (result.code === 'not_configured') return { status: 503, body: { error: 'email_not_configured' } };
+    return { status: 502, body: { error: 'email_delivery_failed' } };
+  }
+
+  let stored;
+  try {
     stored = await rt.store.insertLead(values);
   } catch {
     // Sin escritura durable no se afirma que la solicitud fue recibida.

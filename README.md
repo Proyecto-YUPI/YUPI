@@ -64,7 +64,7 @@ En Docker se pasan con `--build-arg`.
 
 ## Vercel
 
-`vercel.json`, `api/` y `server/lead-store-redis.js` preparan la publicación en Vercel (exportación estática + funciones + Upstash Redis como almacén durable). Hallazgos, configuración externa y bloqueadores: [docs/VERCEL.md](docs/VERCEL.md). El dominio primario es `https://www.yuppi.tecnologia.bo` (el apex redirige a `www`).
+`vercel.json` y `api/` preparan la publicación en Vercel: exportación estática + una función que envía el correo directamente con Resend (sin base de datos ni cron; solo confirma si Resend aceptó el envío). Detalle y rollback: [docs/VERCEL.md](docs/VERCEL.md). El dominio primario y canonical es `https://www.yuppi.tecnologia.bo` (el apex redirige a `www`).
 
 ## Docker / Caddy
 

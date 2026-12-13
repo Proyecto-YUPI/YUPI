@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/+$/, '');
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.yuppi.tecnologia.bo').replace(/\/+$/, '');
 const OUT = 'out';
 const fail = [];
 const ok = (cond, msg) => { if (!cond) fail.push(msg); };

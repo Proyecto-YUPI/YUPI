@@ -1,6 +1,6 @@
 // Falla si la configuración pública de compilación no es válida. En Docker se ejecuta antes de `next build`
 // (REQUIRE_PUBLIC_CONFIG=1) para que una imagen nunca se compile sin el dominio definitivo.
-const site = (process.env.NEXT_PUBLIC_SITE_URL || '').trim();
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.yuppi.tecnologia.bo').trim(); // mismo valor por defecto que next.config.mjs
 const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').trim();
 const strict = process.env.REQUIRE_PUBLIC_CONFIG === '1';
 const errors = [];

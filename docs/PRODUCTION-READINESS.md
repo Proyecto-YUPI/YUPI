@@ -1,6 +1,6 @@
 # YUPI — Production readiness (V2.3)
 
-> **Actualización 13/12/2026:** `yuppi.tecnologia.bo` ya apunta a **Vercel** (el apex redirige a `https://www.yuppi.tecnologia.bo`, que es el dominio primario y el canonical). La ruta de publicación prevista es Vercel: ver [VERCEL.md](VERCEL.md). Esta guía describe la alternativa Docker/Caddy, que se conserva.
+> **Actualización 13/12/2026:** `yuppi.tecnologia.bo` ya apunta a **Vercel** (el apex redirige a `https://www.yuppi.tecnologia.bo`, que es el dominio primario y el canonical). La publicación se hace en Vercel con envío directo por Resend (ver [VERCEL.md](VERCEL.md)). Esta guía describe la alternativa Docker/Caddy con persistencia SQLite, que se conserva.
 
 **Estado:** PRODUCTION CANDIDATE · LOCAL VERIFIED · NOT PUBLISHED
 **Dominio:** `https://www.yuppi.tecnologia.bo` · **Rama:** `feat/commercial-landing-redesign`

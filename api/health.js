@@ -1,12 +1,8 @@
-import { openStore } from '../server/lead-store-factory.js';
+import { resendConfigured } from '../server/notifier.js';
 import { replyJson } from '../server/send-demo-request.js';
 
-// Comprueba que la base compartida acepta escrituras. Sin contadores ni datos.
-export default async function handler(_request, response) {
-  try {
-    await openStore().checkWritable();
-    replyJson(response, 200, { status: 'ok', storage: 'ok' });
-  } catch {
-    replyJson(response, 503, { status: 'degraded', storage: 'error' });
-  }
+// Comprueba que el envío por correo está configurado (solo presencia de las variables; nunca sus valores).
+export default function handler(_request, response) {
+  const email = resendConfigured();
+  replyJson(response, email ? 200 : 503, { status: email ? 'ok' : 'degraded', email: email ? 'configured' : 'missing' });
 }

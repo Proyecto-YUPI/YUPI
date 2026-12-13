@@ -4,7 +4,7 @@
  * Las entradas anteriores las puede escribir el propio visitante, así que solo se confía en las que añaden
  * proxies propios: TRUST_PROXY_HOPS = cuántos proxies de confianza hay delante (0 = ninguno; se usa el socket).
  */
-export function clientIp(request, hops = Number(process.env.TRUST_PROXY_HOPS || 0)) {
+export function clientIp(request, hops = Number(process.env.TRUST_PROXY_HOPS ?? (process.env.VERCEL ? 1 : 0))) {
   const socket = request.socket?.remoteAddress || 'unknown';
   if (!hops || hops < 1) return socket;
   const header = request.headers?.['x-forwarded-for'];
