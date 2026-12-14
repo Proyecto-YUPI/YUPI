@@ -1,0 +1,43 @@
+# Configuración de LABORATORIO para verificar la landing con persistencia y reinicio. No es el compose de producción
+# (ese vive fuera de este repositorio; ver docs/PRODUCTION-READINESS.md para el diff propuesto).
+#   docker compose -f docker-compose.lab.yml up -d --build
+#   curl http://127.0.0.1:4175/health
+# Secretos: no se escriben aquí. Si hace falta probar Resend con un entorno autorizado, definir las variables en el
+# shell o en un `.env.lab` local (ignorado por Git).
+name: yupi-landing-lab
+
+services:
+  yupi:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: https://www.yuppi.tecnologia.bo
+        NEXT_PUBLIC_WHATSAPP_NUMBER: ""
+    image: yupi-landing:lab
+    container_name: yupi-landing-lab
+    ports:
+      - "127.0.0.1:4175:4173"
+    environment:
+      YUPI_DATA_DIR: /data
+      TRUST_PROXY_HOPS: "0"   # detrás de Caddy: "1"
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-}
+      YUPPI_DEMO_RECIPIENT: ${YUPPI_DEMO_RECIPIENT:-}
+    volumes:
+      - yupi-data:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/health',{signal:AbortSignal.timeout(3000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  yupi-data:

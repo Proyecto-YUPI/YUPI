@@ -1,0 +1,35 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:00.300 --> 00:00:03.700 line:6% align:center
+Cuando el comprador pide a una persona. El encargado toma la conversación, responde y devuelve la atención a YUPI.
+
+2
+00:00:04.150 --> 00:00:07.825 line:6% align:center
+[Rótulo] El comprador pide hablar con una persona · Respuesta real de YUPI: 0,4 s
+
+3
+00:00:08.125 --> 00:00:11.983 line:6% align:center
+[Rótulo] El encargado toma la conversación · Respuesta real de YUPI: 1,8 s
+
+4
+00:00:12.283 --> 00:00:16.120 line:6% align:center
+[Rótulo] Responde desde su chat · Respuesta real de YUPI: 1,7 s
+
+5
+00:00:16.420 --> 00:00:20.442 line:6% align:center
+[Rótulo] Consulta el estado del envío · Respuesta real de YUPI: 1,9 s
+
+6
+00:00:20.742 --> 00:00:24.622 line:6% align:center
+[Rótulo] Devuelve la atención a YUPI · Respuesta real de YUPI: 1,8 s
+
+7
+00:00:24.922 --> 00:00:28.601 line:6% align:center
+[Rótulo] YUPI vuelve a atender al comprador · Respuesta real de YUPI: 1,6 s
+
+8
+00:00:29.051 --> 00:00:33.451 line:6% align:center
+Tu negocio, por el chat que ya usas. Demostración en un entorno de pruebas: WhatsApp simulado, voz sintética y datos ficticios.
