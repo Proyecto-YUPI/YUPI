@@ -12,7 +12,7 @@ export default function PrivacyPage({ t, otherHref }) {
       <SiteHeader t={t} otherHref={otherHref} />
       <main id="contenido" className="legal">
         <div className="container narrow">
-          <p className="kicker">YUPI</p>
+          <p className="kicker">YUPPI</p>
           <h1 className="display">{p.title}</h1>
           <p className="legal-updated">{p.updated}</p>
           {p.sections.map(([title, body]) => (

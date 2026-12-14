@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Landing YUPI: Next.js (exportación estática) + servidor Node mínimo para ./out y /api/send-demo-request.
+# Landing YUPPI: Next.js (exportación estática) + servidor Node mínimo para ./out y /api/send-demo-request.
 FROM node:22-bookworm-slim AS build
 
 WORKDIR /app

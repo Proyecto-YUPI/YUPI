@@ -28,7 +28,7 @@ export async function sendNotification(id, values, { fetchImpl = globalThis.fetc
         from: env.RESEND_FROM_EMAIL,
         to: [env.YUPPI_DEMO_RECIPIENT],
         ...(values.email ? { reply_to: values.email } : {}),
-        subject: values.mode === 'pilot' ? 'Nueva solicitud del piloto · YUPI' : 'Nueva solicitud de demostración · YUPI',
+        subject: values.mode === 'pilot' ? 'Nueva solicitud del piloto · YUPPI' : 'Nueva solicitud de demostración · YUPPI',
         text,
         html,
         ...(logo() ? { attachments: [{ filename: 'yuppi-logo.svg', content: logo(), content_type: 'image/svg+xml', content_id: 'yuppi-logo' }] } : {}),

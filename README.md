@@ -1,4 +1,4 @@
-# YUPI — landing comercial (v2)
+# YUPPI — landing comercial (v2)
 
 Landing bilingüe (español por defecto, inglés secundario) para captar comerciantes de Bolivia: ferreterías, tiendas, distribuidores y farmacias. Muestra grabaciones reales del producto, hechas en un entorno de pruebas, y recoge solicitudes para el programa piloto.
 

@@ -16,7 +16,7 @@ Los archivos se prepararon con `scripts/prepare-media.sh`. No se grabó nada nue
 
 | Caso | Duración | Horizontal | Vertical | Dónde se usa |
 | --- | --- | --- | --- | --- |
-| YUPI en un minuto | 1:02 | 1920×1080 · 2.8 MB | 720×1280 · 1.4 MB | Demostración principal |
+| YUPPI en un minuto | 1:02 | 1920×1080 · 2.8 MB | 720×1280 · 1.4 MB | Demostración principal |
 | Ventas sin llenar formularios | 1:04 | 1920×1080 · 2.9 MB | 720×1280 · 1.5 MB | Ventas, demostración |
 | Inventario por voz | 0:49 | 1920×1080 · 2.1 MB | 720×1280 · 1.1 MB | Ventas/voz, `/ferreterias`, demostración |
 | Fiados y cobros al día | 0:44 | 1920×1080 · 2.0 MB | 720×1280 · 1.0 MB | Fiados, `/tiendas`, demostración |
@@ -39,7 +39,7 @@ Las miniaturas pasaron a WebP (1280×720 y 540×960). Los recortes de interfaz d
 
 Los originales de `02-comerciales/` traían el título «YUPPI» incrustado y un pie técnico (SHA del candidato, migraciones). En la v2.1 se prepararon **copias corregidas** con el mismo compositor local que generó las originales (`E:\YUPPI-demos-comerciales\_trabajo\v2\build-commercial.mjs` y `build-console.mjs`), sin ejecutar el MVP ni regenerar campañas:
 
-- Copia de los scripts en `_trabajo\v2.1\` con YUPPI→YUPI en los rótulos y sin el pie técnico. El aviso «WhatsApp SIMULADO · voz sintética · datos ficticios» se conserva.
+- Copia de los scripts en `_trabajo\v2.1\` con YUPPI→YUPPI en los rótulos y sin el pie técnico. El aviso «WhatsApp SIMULADO · voz sintética · datos ficticios» se conserva.
 - Se parte de las mismas tomas originales (`_trabajo\v2\raw`, solo lectura) y de las mismas notas de voz. No se altera ninguna operación mostrada y las duraciones son idénticas.
 - Salida separada: `E:\YUPPI-demos-comerciales\entregables-landing-v2.1\` (solo MP4 y miniaturas). Los originales y las grabaciones de validación no se tocaron.
 - Los videos de `public/media/video` salen de esa carpeta (`scripts/prepare-media.sh`).
@@ -51,5 +51,5 @@ Los originales de `02-comerciales/` traían el título «YUPPI» incrustado y un
 ## Reservas pendientes
 
 1. **Autorización:** las 8 grabaciones corregidas están autorizadas para publicación futura (decisión del 12/12/2026).
-2. **Farmacia:** el video muestra lotes con vencimiento y un límite clínico. La landing solo comunica catálogo, precios, existencias y atención comercial y aclara que YUPI no da consejos médicos.
+2. **Farmacia:** el video muestra lotes con vencimiento y un límite clínico. La landing solo comunica catálogo, precios, existencias y atención comercial y aclara que YUPPI no da consejos médicos.
 3. **Conversaciones no aceptadas** (COM-CMP01, BUY-HUM01) solo están en las versiones de validación, que no se publican.

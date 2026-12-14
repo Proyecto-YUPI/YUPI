@@ -1,4 +1,4 @@
-# YUPI en Vercel
+# YUPPI en Vercel
 
 **Modelo:** exportación estática de Next.js (`out/`) + una función serverless (`api/send-demo-request.js`) que envía el correo **directamente con Resend**. No hay base de datos, ni Upstash, ni cron.
 

@@ -51,7 +51,7 @@ export function buildDemoRequestEmail(values) {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${title} · YUPI</title>
+    <title>${title} · YUPPI</title>
   </head>
   <body style="margin:0;padding:0;background-color:#f1faf4;font-family:Arial,Helvetica,sans-serif;color:#172033;">
     <div style="display:none;font-size:1px;line-height:1px;color:#f1faf4;max-height:0;max-width:0;opacity:0;overflow:hidden;">
@@ -66,10 +66,10 @@ export function buildDemoRequestEmail(values) {
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                   <tr>
                     <td valign="middle" style="padding-right:12px;">
-                      <img src="cid:yuppi-logo" width="52" height="48" alt="YUPI" style="display:block;width:52px;height:48px;border:0;outline:none;text-decoration:none;">
+                      <img src="cid:yuppi-logo" width="52" height="48" alt="YUPPI" style="display:block;width:52px;height:48px;border:0;outline:none;text-decoration:none;">
                     </td>
                     <td valign="middle" style="font-size:25px;line-height:30px;font-weight:800;letter-spacing:-1px;color:#172033;">
-                      yu<span style="color:#0bb7a5;">p</span>i
+                      yu<span style="color:#0bb7a5;">pp</span>i
                     </td>
                   </tr>
                 </table>
@@ -88,7 +88,7 @@ export function buildDemoRequestEmail(values) {
             </tr>
             <tr>
               <td style="padding:16px 30px;background-color:#f7fbf8;border-top:1px solid #e8f0eb;border-radius:0 0 16px 16px;">
-                <p style="margin:0;font-size:11px;line-height:17px;color:#718278;">YUPI · Tu negocio, en una conversación · Hecho en Bolivia</p>
+                <p style="margin:0;font-size:11px;line-height:17px;color:#718278;">YUPPI · Tu negocio, en una conversación · Hecho en Bolivia</p>
               </td>
             </tr>
           </table>
@@ -99,7 +99,7 @@ export function buildDemoRequestEmail(values) {
 </html>`;
 
   const text = [
-    `${title} · YUPI`,
+    `${title} · YUPPI`,
     '',
     ...rows.map(([key, value]) => `${key}: ${value}`),
   ].join('\n');

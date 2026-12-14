@@ -1,4 +1,4 @@
-# YUPI — Production readiness (V2.3)
+# YUPPI — Production readiness (V2.3)
 
 > **Actualización 13/12/2026:** `yuppi.tecnologia.bo` ya apunta a **Vercel** (el apex redirige a `https://www.yuppi.tecnologia.bo`, que es el dominio primario y el canonical). La publicación se hace en Vercel con envío directo por Resend (ver [VERCEL.md](VERCEL.md)). Esta guía describe la alternativa Docker/Caddy con persistencia SQLite, que se conserva.
 
@@ -52,7 +52,7 @@ Inspección no destructiva realizada: ninguna de las variables está definida en
 services:
   yupi:
     build:
-      context: ../YUPI                     # ajustar a la ruta real del repositorio de la landing
+      context: ../YUPI                      # ajustar a la ruta real del repositorio de la landing
       args:
         NEXT_PUBLIC_SITE_URL: https://www.yuppi.tecnologia.bo
         NEXT_PUBLIC_WHATSAPP_NUMBER: ""
@@ -152,7 +152,7 @@ No se probó un envío real. Procedimiento exacto, con autorización y datos fic
 ## 8. Estado de privacidad, videos y subtítulos
 
 - **Privacidad:** el aviso (es/en) ya describe guardado, correo, finalidad, conservación y eliminación. **Pendiente de revisión humana y legal:** razón social y domicilio del responsable; correo/canal oficial para derechos; plazo máximo de conservación; base legal aplicable en Bolivia; encargado de tratamiento (Resend) y transferencia internacional. El texto dice que esos datos se publicarán cuando estén definidos; **no se inventó ninguno**.
-- **Videos:** 8 grabaciones comerciales corregidas (marca YUPI, sin pie técnico), con autorización de publicación. Conservan los avisos de WhatsApp simulado, voz sintética, datos ficticios y entorno de demostración. Sin SHA internos ni migraciones; los teléfonos de las grabaciones son ficticios (`+591 700 0000X`).
+- **Videos:** 8 grabaciones comerciales corregidas (marca YUPPI, sin pie técnico), con autorización de publicación. Conservan los avisos de WhatsApp simulado, voz sintética, datos ficticios y entorno de demostración. Sin SHA internos ni migraciones; los teléfonos de las grabaciones son ficticios (`+591 700 0000X`).
 - **Subtítulos:** WebVTT en español generados con los datos del compositor (transcripciones de las notas de voz sintéticas y rótulos de cada escena); la nota larga de «Inventario por voz» no inventa contenido. Botón CC accesible; apagados por defecto.
 
 ## 9. Checklists

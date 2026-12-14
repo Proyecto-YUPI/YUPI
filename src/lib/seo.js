@@ -12,7 +12,7 @@ export function pageMetadata({ lang, title, description, path, alternates }) {
     description,
     openGraph: {
       type: 'website',
-      siteName: 'YUPI',
+      siteName: 'YUPPI',
       title,
       description,
       locale: lang === 'en' ? 'en_US' : 'es_BO',
@@ -31,7 +31,7 @@ export function pageMetadata({ lang, title, description, path, alternates }) {
       };
     }
     meta.openGraph.url = absoluteUrl(path);
-    meta.openGraph.images = [{ url: absoluteUrl(OG_IMAGE), width: 1200, height: 630, alt: 'YUPI: tu negocio, en una conversación' }];
+    meta.openGraph.images = [{ url: absoluteUrl(OG_IMAGE), width: 1200, height: 630, alt: 'YUPPI: tu negocio, en una conversación' }];
     meta.twitter.images = [absoluteUrl(OG_IMAGE)];
   }
   return meta;
@@ -40,8 +40,8 @@ export function pageMetadata({ lang, title, description, path, alternates }) {
 export function organizationJsonLd() {
   if (!SITE_URL) return null;
   return [
-    { '@context': 'https://schema.org', '@type': 'Organization', name: 'YUPI', url: SITE_URL, logo: absoluteUrl('/og/yupi-logo-512.png') },
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'YUPI', url: SITE_URL, inLanguage: ['es', 'en'] },
+    { '@context': 'https://schema.org', '@type': 'Organization', name: 'YUPPI', url: SITE_URL, logo: absoluteUrl('/og/yupi-logo-512.png') },
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'YUPPI', url: SITE_URL, inLanguage: ['es', 'en'] },
   ];
 }
 

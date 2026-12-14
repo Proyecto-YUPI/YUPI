@@ -40,7 +40,7 @@ test('cada VTT tiene cues válidos, ordenados, dentro de la duración real del v
       assert.ok(cue.text.trim().length > 0 && cue.text.length <= 220, `${c.slug} cue ${i + 1}: texto`);
       previousStart = cue.start;
     });
-    assert.ok(!/candidato|migraci|6057fc5|c4a31dc|YUPPI|api[_-]?key|re_[A-Za-z0-9]{12,}/i.test(raw), `${c.slug}: texto interno o marca antigua`);
+    assert.ok(!/candidato|migraci|6057fc5|c4a31dc|\bYUPI\b|api[_-]?key|re_[A-Za-z0-9]{12,}/i.test(raw), `${c.slug}: texto interno o marca antigua`);
     assert.ok(/entorno de pruebas/i.test(raw) && /ficticios/i.test(raw), `${c.slug}: debe conservar el aviso de entorno de pruebas y datos ficticios`);
     if (c.id !== 'consola') assert.ok(/WhatsApp simulado/i.test(raw), `${c.slug}: debe conservar el aviso de WhatsApp simulado`);
     // las notas de voz nunca se solapan entre sí

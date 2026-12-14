@@ -51,7 +51,7 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, '0.0.0.0', () => {
-  console.log(`YUPI listening on port ${port}`);
+  console.log(`YUPPI listening on port ${port}`);
   try {
     getRuntime().notifier.start(); // recupera notificaciones pendientes y reintenta con backoff
   } catch {

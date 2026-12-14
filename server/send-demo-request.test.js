@@ -53,5 +53,5 @@ test('el correo escapa HTML y muestra el WhatsApp del formato nuevo', () => {
   assert.ok(!html.includes('<b>Luis</b>'));
   assert.ok(html.includes('wa.me/59170000000'));
   assert.ok(text.includes('Ciudad: El Alto'));
-  assert.ok(!/YUPPI/.test(html + text));
+  assert.ok(!/\bYUPI\b/.test(html + text) && /YUPPI/.test(html));
 });

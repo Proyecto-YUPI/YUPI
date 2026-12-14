@@ -68,7 +68,7 @@ function cuesForVideo(v) {
     const tl = timeline(part);
     for (const [n, w] of tl.windows) {
       const cap = part.caps?.[n]; const lat = tl.latency(n);
-      const text = [cap, lat != null ? `Respuesta real de YUPI: ${fmtLat(lat)} s` : null].filter(Boolean).join(' · ');
+      const text = [cap, lat != null ? `Respuesta real de YUPPI: ${fmtLat(lat)} s` : null].filter(Boolean).join(' · ');
       if (text) cues.push({ s: offset + w.s + 0.15, e: offset + w.e - 0.15, text: `[Rótulo] ${text}`, scene: true });
     }
     for (const vo of tl.voices) {

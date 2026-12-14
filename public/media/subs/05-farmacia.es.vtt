@@ -4,47 +4,47 @@ Language: es
 
 1
 00:00:00.300 --> 00:00:03.700 line:6% align:center
-YUPI en una farmacia. Presentaciones, vencimientos y límites seguros.
+YUPPI en una farmacia. Presentaciones, vencimientos y límites seguros.
 
 2
 00:00:04.150 --> 00:00:09.267 line:6% align:center
-[Rótulo] Venta de blísteres con la concentración exacta · Respuesta real de YUPI: 3,8 s
+[Rótulo] Venta de blísteres con la concentración exacta · Respuesta real de YUPPI: 3,8 s
 
 3
 00:00:09.567 --> 00:00:13.293 line:6% align:center
-[Rótulo] Confirma y registra · Respuesta real de YUPI: 1,6 s
+[Rótulo] Confirma y registra · Respuesta real de YUPPI: 1,6 s
 
 4
 00:00:13.593 --> 00:00:19.021 line:6% align:center
-[Rótulo] «Un paracetamol»: pregunta cuál, no elige · Respuesta real de YUPI: 4,1 s
+[Rótulo] «Un paracetamol»: pregunta cuál, no elige · Respuesta real de YUPPI: 4,1 s
 
 5
 00:00:19.321 --> 00:00:23.059 line:6% align:center
-[Rótulo] El dueño aclara la concentración · Respuesta real de YUPI: 1,6 s
+[Rótulo] El dueño aclara la concentración · Respuesta real de YUPPI: 1,6 s
 
 6
 00:00:23.359 --> 00:00:27.097 line:6% align:center
-[Rótulo] Puede cancelar: no se registra nada · Respuesta real de YUPI: 1,6 s
+[Rótulo] Puede cancelar: no se registra nada · Respuesta real de YUPPI: 1,6 s
 
 7
 00:00:27.397 --> 00:00:33.741 line:6% align:center
-[Rótulo] Dos lotes del mismo producto con vencimientos distintos · Respuesta real de YUPI: 5,0 s
+[Rótulo] Dos lotes del mismo producto con vencimientos distintos · Respuesta real de YUPPI: 5,0 s
 
 8
 00:00:34.041 --> 00:00:37.759 line:6% align:center
-[Rótulo] Primer lote anotado · Respuesta real de YUPI: 1,6 s
+[Rótulo] Primer lote anotado · Respuesta real de YUPPI: 1,6 s
 
 9
 00:00:38.059 --> 00:00:44.205 line:6% align:center
-[Rótulo] Segundo lote · Respuesta real de YUPI: 4,0 s
+[Rótulo] Segundo lote · Respuesta real de YUPPI: 4,0 s
 
 10
 00:00:44.505 --> 00:00:48.225 line:6% align:center
-[Rótulo] Las existencias no cambian al anotar fechas · Respuesta real de YUPI: 1,6 s
+[Rótulo] Las existencias no cambian al anotar fechas · Respuesta real de YUPPI: 1,6 s
 
 11
 00:00:48.525 --> 00:00:51.436 line:6% align:center
-[Rótulo] Consulta clínica del comprador: no recomienda ni da dosis, avisa al farmacéutico · Respuesta real de YUPI: 0,4 s
+[Rótulo] Consulta clínica del comprador: no recomienda ni da dosis, avisa al farmacéutico · Respuesta real de YUPPI: 0,4 s
 
 12
 00:00:51.886 --> 00:00:56.286 line:6% align:center

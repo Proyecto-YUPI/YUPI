@@ -5,7 +5,7 @@
 #   FF : ruta de ffmpeg
 # Uso: SRC=/e/YUPPI-demos-comerciales/entregables-actualizados/02-comerciales bash scripts/prepare-media.sh
 set -euo pipefail
-SRC="${SRC:-/e/YUPPI-demos-comerciales/entregables-landing-v2.1}"
+SRC="${SRC:-/e/YUPPI-demos-comerciales/entregables-landing-v2.2}"
 FF="${FF:-/e/YUPPI-demos-comerciales/_herramientas/ffmpeg.exe}"
 OUT="public/media"
 slugs=(01-demo-principal 02-ventas 03-inventario-por-voz 04-comprador 05-farmacia 06-cuentas-por-cobrar 07-atencion-humana 08-consola)
