@@ -21,7 +21,7 @@ export default function SiteFooter({ t }) {
         <p className="footer-legal">{t.footer.legal}</p>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} YUPI</span>
+        <span>© {new Date().getFullYear()} YUPPI</span>
       </div>
     </footer>
   );

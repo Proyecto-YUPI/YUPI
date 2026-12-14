@@ -12,7 +12,7 @@ test.before(() => { console.log = () => {}; console.error = () => {}; });
 test.after(() => { process.env = saved; globalThis.fetch = originalFetch; console.log = originalLog; console.error = originalError; });
 test.beforeEach(() => {
   process.env.VERCEL = '1';
-  Object.assign(process.env, { RESEND_API_KEY: 'clave-ficticia', RESEND_FROM_EMAIL: 'YUPI <a@example.com>', YUPPI_DEMO_RECIPIENT: 'b@example.com' });
+  Object.assign(process.env, { RESEND_API_KEY: 'clave-ficticia', RESEND_FROM_EMAIL: 'YUPPI <a@example.com>', YUPPI_DEMO_RECIPIENT: 'b@example.com' });
   setRuntimeForTests(undefined);
 });
 

@@ -3,7 +3,7 @@ import { sans, serif } from '@/lib/fonts';
 import Link from 'next/link';
 import Logo from '@/components/Logo';
 
-export const metadata = { title: 'Página no encontrada — YUPI', robots: { index: false } };
+export const metadata = { title: 'Página no encontrada — YUPPI', robots: { index: false } };
 
 export default function GlobalNotFound() {
   return (

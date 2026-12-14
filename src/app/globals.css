@@ -2,7 +2,7 @@
 
 /* ───────── Tokens (colores tomados de los SVG y estilos de marca existentes) ───────── */
 :root {
-  /* Paleta original de YUPI (commit a9380d5: styles.css, hero-visual.css y SVG del búho). */
+  /* Paleta original de YUPPI (commit a9380d5: styles.css, hero-visual.css y SVG del búho). */
   --night: #101827;      /* navy del búho / fondo oscuro */
   --deep: #070c14;       /* el más oscuro del original (borde del teléfono) */
   --ink: #101827;

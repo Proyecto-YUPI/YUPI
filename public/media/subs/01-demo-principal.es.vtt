@@ -4,39 +4,39 @@ Language: es
 
 1
 00:00:00.300 --> 00:00:03.700 line:6% align:center
-YUPI en un minuto. Vender, fiar, recibir mercadería y atender al comprador desde el chat.
+YUPPI en un minuto. Vender, fiar, recibir mercadería y atender al comprador desde el chat.
 
 2
 00:00:04.150 --> 00:00:09.398 line:6% align:center
-[Rótulo] El dueño dicta la venta como habla · Respuesta real de YUPI: 3,9 s
+[Rótulo] El dueño dicta la venta como habla · Respuesta real de YUPPI: 3,9 s
 
 3
 00:00:09.698 --> 00:00:13.498 line:6% align:center
-[Rótulo] Confirma una vez y queda registrada · Respuesta real de YUPI: 1,7 s
+[Rótulo] Confirma una vez y queda registrada · Respuesta real de YUPPI: 1,7 s
 
 4
 00:00:13.798 --> 00:00:19.298 line:6% align:center
-[Rótulo] Un fiado a un cliente conocido · Respuesta real de YUPI: 4,2 s
+[Rótulo] Un fiado a un cliente conocido · Respuesta real de YUPPI: 4,2 s
 
 5
 00:00:19.598 --> 00:00:23.383 line:6% align:center
-[Rótulo] La deuda del cliente queda al día · Respuesta real de YUPI: 1,7 s
+[Rótulo] La deuda del cliente queda al día · Respuesta real de YUPPI: 1,7 s
 
 6
 00:00:23.683 --> 00:00:29.212 line:6% align:center
-[Rótulo] Venta propuesta · Respuesta real de YUPI: 4,2 s
+[Rótulo] Venta propuesta · Respuesta real de YUPPI: 4,2 s
 
 7
 00:00:29.512 --> 00:00:35.493 line:6% align:center
-[Rótulo] «No, eran cinco»: corrige solo la cantidad · Respuesta real de YUPI: 3,9 s
+[Rótulo] «No, eran cinco»: corrige solo la cantidad · Respuesta real de YUPPI: 3,9 s
 
 8
 00:00:35.793 --> 00:00:39.605 line:6% align:center
-[Rótulo] Confirma la propuesta corregida · Respuesta real de YUPI: 1,7 s
+[Rótulo] Confirma la propuesta corregida · Respuesta real de YUPPI: 1,7 s
 
 9
 00:00:39.905 --> 00:00:46.577 line:6% align:center
-[Rótulo] Una nota de voz con la llegada de mercadería · Respuesta real de YUPI: 5,3 s
+[Rótulo] Una nota de voz con la llegada de mercadería · Respuesta real de YUPPI: 5,3 s
 
 10
 00:00:39.916 --> 00:00:44.182
@@ -44,15 +44,15 @@ YUPI en un minuto. Vender, fiar, recibir mercadería y atender al comprador desd
 
 11
 00:00:46.877 --> 00:00:50.684 line:6% align:center
-[Rótulo] YUPI repite lo entendido y registra tras confirmar · Respuesta real de YUPI: 1,7 s
+[Rótulo] YUPPI repite lo entendido y registra tras confirmar · Respuesta real de YUPPI: 1,7 s
 
 12
 00:00:50.984 --> 00:00:54.001 line:6% align:center
-[Rótulo] Pregunta cuánto vendió hoy y recibe la cifra real · Respuesta real de YUPI: 1,7 s
+[Rótulo] Pregunta cuánto vendió hoy y recibe la cifra real · Respuesta real de YUPPI: 1,7 s
 
 13
 00:00:54.301 --> 00:00:57.206 line:6% align:center
-[Rótulo] El comprador pide por WhatsApp; el encargado confirma precio y disponibilidad · Respuesta real de YUPI: 1,6 s
+[Rótulo] El comprador pide por WhatsApp; el encargado confirma precio y disponibilidad · Respuesta real de YUPPI: 1,6 s
 
 14
 00:00:57.656 --> 00:01:02.056 line:6% align:center

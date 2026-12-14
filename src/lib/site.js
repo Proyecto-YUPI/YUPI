@@ -11,7 +11,7 @@ const digits = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, ''
 /** Solo existe cuando hay un número comercial autorizado y verificado. */
 export const WHATSAPP_URL = digits.length >= 8 ? `https://wa.me/${digits}` : '';
 
-export const BRAND = 'YUPI';
+export const BRAND = 'YUPPI';
 
 export const PATHS = {
   es: { home: '/', privacy: '/privacidad' },

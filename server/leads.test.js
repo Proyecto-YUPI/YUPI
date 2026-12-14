@@ -137,7 +137,7 @@ test('recuperación: los avisos pendientes se reintentan tras reiniciar, con bac
 
 test('el aviso usa Idempotency-Key y los errores se guardan como códigos acotados', async () => {
   let seen;
-  const env = { RESEND_API_KEY: 'test-key', RESEND_FROM_EMAIL: 'YUPI <a@example.com>', YUPPI_DEMO_RECIPIENT: 'b@example.com' };
+  const env = { RESEND_API_KEY: 'test-key', RESEND_FROM_EMAIL: 'YUPPI <a@example.com>', YUPPI_DEMO_RECIPIENT: 'b@example.com' };
   const ok = await sendNotification('abc-123', validate(pilot), { env, fetchImpl: async (url, init) => { seen = init; return { ok: true }; } });
   assert.equal(ok.ok, true);
   assert.equal(seen.headers['Idempotency-Key'], 'yupi-lead-abc-123');

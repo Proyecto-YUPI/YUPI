@@ -8,47 +8,47 @@ Ventas sin llenar formularios. Contado, fiado, mixtas, correcciones y pago por Q
 
 2
 00:00:04.150 --> 00:00:09.398 line:6% align:center
-[Rótulo] Venta dictada al contado · Respuesta real de YUPI: 3,9 s
+[Rótulo] Venta dictada al contado · Respuesta real de YUPPI: 3,9 s
 
 3
 00:00:09.698 --> 00:00:13.498 line:6% align:center
-[Rótulo] Confirma y se registra · Respuesta real de YUPI: 1,7 s
+[Rótulo] Confirma y se registra · Respuesta real de YUPPI: 1,7 s
 
 4
 00:00:13.798 --> 00:00:17.602 line:6% align:center
-[Rótulo] Si repite la confirmación, no duplica la venta · Respuesta real de YUPI: 1,7 s
+[Rótulo] Si repite la confirmación, no duplica la venta · Respuesta real de YUPPI: 1,7 s
 
 5
 00:00:17.902 --> 00:00:23.413 line:6% align:center
-[Rótulo] Venta mixta: parte efectivo, parte fiado · Respuesta real de YUPI: 4,2 s
+[Rótulo] Venta mixta: parte efectivo, parte fiado · Respuesta real de YUPPI: 4,2 s
 
 6
 00:00:23.713 --> 00:00:27.497 line:6% align:center
-[Rótulo] Un solo registro con las dos formas de cobro · Respuesta real de YUPI: 1,7 s
+[Rótulo] Un solo registro con las dos formas de cobro · Respuesta real de YUPPI: 1,7 s
 
 7
 00:00:27.797 --> 00:00:33.326 line:6% align:center
-[Rótulo] Venta propuesta · Respuesta real de YUPI: 4,2 s
+[Rótulo] Venta propuesta · Respuesta real de YUPPI: 4,2 s
 
 8
 00:00:33.626 --> 00:00:39.607 line:6% align:center
-[Rótulo] «No, eran cinco»: corrige solo la cantidad · Respuesta real de YUPI: 3,9 s
+[Rótulo] «No, eran cinco»: corrige solo la cantidad · Respuesta real de YUPPI: 3,9 s
 
 9
 00:00:39.907 --> 00:00:43.719 line:6% align:center
-[Rótulo] Confirma la propuesta corregida · Respuesta real de YUPI: 1,7 s
+[Rótulo] Confirma la propuesta corregida · Respuesta real de YUPPI: 1,7 s
 
 10
 00:00:44.019 --> 00:00:49.156 line:6% align:center
-[Rótulo] Venta pagada por QR · Respuesta real de YUPI: 3,8 s
+[Rótulo] Venta pagada por QR · Respuesta real de YUPPI: 3,8 s
 
 11
 00:00:49.456 --> 00:00:53.235 line:6% align:center
-[Rótulo] El pago queda pendiente hasta que el dueño verifique que llegó · Respuesta real de YUPI: 1,7 s
+[Rótulo] El pago queda pendiente hasta que el dueño verifique que llegó · Respuesta real de YUPPI: 1,7 s
 
 12
 00:00:53.535 --> 00:00:59.032 line:6% align:center
-[Rótulo] Si no alcanza el stock, lo explica sin tecnicismos · Respuesta real de YUPI: 4,2 s
+[Rótulo] Si no alcanza el stock, lo explica sin tecnicismos · Respuesta real de YUPPI: 4,2 s
 
 13
 00:00:59.482 --> 00:01:03.882 line:6% align:center
