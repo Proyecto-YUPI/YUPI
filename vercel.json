@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm ci",
-  "buildCommand": "REQUIRE_PUBLIC_CONFIG=1 node scripts/verify-build-env.mjs && npm run build && node scripts/verify-seo.mjs",
+  "buildCommand": "if [ \"$VERCEL_ENV\" = production ]; then export ENABLE_BUSINESS_PAGES=1; fi; REQUIRE_PUBLIC_CONFIG=1 node scripts/verify-build-env.mjs && npm run build && node scripts/verify-seo.mjs",
   "outputDirectory": "out",
   "cleanUrls": true,
   "trailingSlash": false,
