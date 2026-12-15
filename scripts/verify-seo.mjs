@@ -1,6 +1,7 @@
 // Verificación del HTML exportado (out/) contra el dominio de compilación. Uso: NEXT_PUBLIC_SITE_URL=https://… node scripts/verify-seo.mjs
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { publishedBusinesses } from '../src/content/businesses.js';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.yuppi.tecnologia.bo').replace(/\/+$/, '');
 const OUT = 'out';
@@ -12,6 +13,7 @@ const pages = {
   '/': 'index.html', '/en': 'en.html', '/privacidad': 'privacidad.html', '/en/privacy': 'en/privacy.html',
   '/ferreterias': 'ferreterias.html', '/tiendas': 'tiendas.html', '/distribuidores': 'distribuidores.html', '/farmacias': 'farmacias.html',
 };
+for (const business of publishedBusinesses) pages[`/negocios/${business.slug}`] = `negocios/${business.slug}.html`;
 const url = (path) => (path === '/' ? SITE : `${SITE}${path}`);
 const pairs = { '/': ['/', '/en'], '/en': ['/', '/en'], '/privacidad': ['/privacidad', '/en/privacy'], '/en/privacy': ['/privacidad', '/en/privacy'] };
 const attr = (html, re) => re.exec(html)?.[1];
